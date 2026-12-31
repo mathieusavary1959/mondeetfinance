@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ÉDFIN – Études – Notes interactives</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 16px; line-height: 1.6; color: #111; background: #d0d0d0; }
+  .topbar { position: fixed; top: 0; left: 0; right: 0; background: #1a1a2e; color: #fff; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; z-index: 200; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+  .topbar-title { font-size: 15px; font-weight: 700; }
+  .counter { font-size: 13px; color: #aac4ff; margin-left: 12px; font-weight: 400; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn { background: #4a90d9; color: #fff; border: none; padding: 7px 16px; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: 600; transition: background .15s; }
+  .btn:hover { background: #2f72b8; }
+  .btn.danger { background: #b03030; }
+  .btn.danger:hover { background: #8c2020; }
+  .page { max-width: 860px; margin: 72px auto 50px; background: #fff; padding: 50px 64px 60px; box-shadow: 0 4px 24px rgba(0,0,0,.18); }
+  h1.chapter { font-size: 21px; font-weight: 900; text-transform: uppercase; letter-spacing: .4px; margin: 44px 0 6px; border-bottom: 2px solid #111; padding-bottom: 4px; }
+  h1.chapter:first-of-type { margin-top: 0; }
+  h2.section { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .3px; margin: 26px 0 7px; }
+  h3.subsection { font-size: 15px; font-weight: 700; margin: 14px 0 6px; }
+  p { text-align: justify; margin-bottom: 9px; }
+  ul.clist { margin: 4px 0 10px 28px; }
+  ul.clist li { margin-bottom: 2px; }
+  hr.div { border: none; border-top: 2px solid #ccc; margin: 44px 0; }
+  table.nt { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  table.nt td { border: 1px solid #555; padding: 6px 12px; vertical-align: middle; font-size: 15px; }
+  tr.gr td { background: #b5b5b5; color: #b5b5b5; cursor: pointer; user-select: none; transition: background .18s, color .18s; }
+  tr.gr:hover td { background: #a0a0a0; color: #a0a0a0; }
+  tr.gr.on td { background: #eeeeee; color: #111; cursor: pointer; }
+  tr.gr.on:hover td { background: #e2e2e2; }
+  td.vide { background: #888 !important; color: #888 !important; cursor: default !important; }
+  tr.gr.on td.vide { background: #888 !important; color: #888 !important; }
+  .bbox { background: #111; color: #fff; border-radius: 8px; padding: 20px 32px; margin: 16px 0 18px; text-align: center; }
+  .bbox-title { font-style: italic; font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+  .bbox-body { font-style: italic; font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+  .bbox-foot { font-style: italic; font-weight: 600; font-size: 14px; }
+  .bbox-foot::before { content: '↪ '; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><span class="topbar-title">📚 ÉDFIN — Études — Notes interactives</span><span class="counter" id="ctr"></span></div>
+  <div class="btn-group">
+    <button class="btn" onclick="revealAll()">Tout révéler</button>
+    <button class="btn danger" onclick="hideAll()">Tout masquer</button>
+  </div>
+</div>
+<div class="page">
+
+<h1 class="chapter">Chapitre 1 : Concilier études, travail et vie personnelle</h1>
+<h3 class="subsection">Un équilibre à construire</h3>
+<p>Poursuivre des études, occuper un emploi et maintenir une vie personnelle épanouissante représentent trois sphères qui peuvent entrer en tension. Comprendre les exigences de chacune permet de mieux anticiper les défis et de faire des choix éclairés.</p>
+
+<h2 class="section">Les exigences des études postsecondaires</h2>
+<p>Les études postsecondaires demandent un investissement important en temps et en énergie. Elles impliquent :</p>
+<table class="nt">
+  <tr class="gr"><td>● Des heures de cours en classe</td></tr>
+  <tr class="gr"><td>● Des travaux à réaliser hors classe</td></tr>
+  <tr class="gr"><td>● Des lectures, des examens et des présentations</td></tr>
+  <tr class="gr"><td>● Un niveau d'engagement intellectuel soutenu</td></tr>
+</table>
+
+<h2 class="section">Les exigences du travail rémunéré</h2>
+<p>Pour de nombreux étudiants, occuper un emploi est une nécessité financière ou un choix personnel. Le travail rémunéré implique :</p>
+<table class="nt">
+  <tr class="gr"><td>● Des heures fixes de travail</td></tr>
+  <tr class="gr"><td>● Des responsabilités envers l'employeur</td></tr>
+  <tr class="gr"><td>● Une énergie physique et mentale consacrée à l'emploi</td></tr>
+</table>
+
+<h2 class="section">Les besoins de la vie personnelle</h2>
+<p>La vie personnelle comprend toutes les activités qui contribuent au bien-être global : le sommeil, l'alimentation, les loisirs, les relations sociales et familiales. Négliger ces besoins peut entraîner :</p>
+<table class="nt">
+  <tr class="gr"><td>● De la fatigue chronique</td></tr>
+  <tr class="gr"><td>● Une baisse de la motivation</td></tr>
+  <tr class="gr"><td>● Un risque d'épuisement ou de décrochage</td></tr>
+</table>
+
+<h2 class="section">Les défis de la conciliation</h2>
+<p>Concilier ces trois sphères est un défi réel. Les principaux obstacles sont :</p>
+<table class="nt">
+  <tr class="gr"><td>● Le manque de temps</td></tr>
+  <tr class="gr"><td>● La fatigue accumulée</td></tr>
+  <tr class="gr"><td>● La difficulté à prioriser</td></tr>
+</table>
+
+<h2 class="section">Des stratégies pour mieux gérer</h2>
+<p>Il existe des stratégies pour améliorer la conciliation :</p>
+<table class="nt">
+  <tr class="gr"><td>● Planifier son emploi du temps</td></tr>
+  <tr class="gr"><td>● Fixer des limites claires sur le nombre d'heures de travail</td></tr>
+  <tr class="gr"><td>● Identifier ses priorités et ses valeurs</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Le temps, une ressource non renouvelable</div>
+  <div class="bbox-body">Une heure passée à faire des heures supplémentaires au travail est une heure en moins pour étudier, dormir ou voir des amis. Le temps est limité. Savoir dire non est une compétence.</div>
+  <div class="bbox-foot">Concilier, c'est choisir avec lucidité.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 2 : Travailler pendant ses études — Portrait québécois</h1>
+<h3 class="subsection">Une réalité très répandue au Québec</h3>
+<p>Au Québec, une proportion importante d'étudiants occupent un emploi pendant leurs études. Ce phénomène est plus marqué qu'ailleurs dans le monde occidental et soulève des questions importantes sur ses effets à court et à long terme.</p>
+
+<h2 class="section">Une tendance bien documentée</h2>
+<p>Les statistiques montrent que la grande majorité des jeunes Québécois travaillent pendant leurs études secondaires ou collégiales. Cette tendance est influencée par :</p>
+<table class="nt">
+  <tr class="gr"><td>● La disponibilité des emplois pour les jeunes</td></tr>
+  <tr class="gr"><td>● Le désir d'autonomie financière</td></tr>
+  <tr class="gr"><td>● La pression sociale</td></tr>
+</table>
+
+<h2 class="section">Les motivations des étudiants travailleurs</h2>
+<p>Les jeunes qui travaillent pendant leurs études le font pour différentes raisons :</p>
+<table class="nt">
+  <tr class="gr"><td>● Financer leurs études ou leur logement</td></tr>
+  <tr class="gr"><td>● Acquérir une expérience professionnelle</td></tr>
+  <tr class="gr"><td>● S'offrir des biens et des loisirs</td></tr>
+  <tr class="gr"><td>● Maintenir une certaine indépendance vis-à-vis des parents</td></tr>
+</table>
+
+<h2 class="section">Les avantages reconnus du travail pendant les études</h2>
+<p>Travailler pendant ses études comporte des avantages réels lorsque les heures sont raisonnables. Ces avantages incluent :</p>
+<table class="nt">
+  <tr class="gr"><td>● L'acquisition de compétences pratiques</td></tr>
+  <tr class="gr"><td>● Le développement du sens des responsabilités</td></tr>
+  <tr class="gr"><td>● La construction d'un réseau de contacts professionnels</td></tr>
+  <tr class="gr"><td>● Un meilleur sens de la gestion du temps</td></tr>
+</table>
+
+<h2 class="section">Le seuil critique — Quand trop, c'est trop</h2>
+<p>Les recherches indiquent qu'au-delà d'un certain nombre d'heures hebdomadaires, les effets du travail deviennent négatifs. Ce seuil est généralement estimé à :</p>
+<table class="nt">
+  <tr class="gr"><td>● 15 à 20 heures par semaine pendant les études</td></tr>
+</table>
+<p>Au-delà de ce seuil, le rendement scolaire tend à diminuer et le risque de décrochage augmente.</p>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Travailler plus pour réussir moins ?</div>
+  <div class="bbox-body">Des études québécoises ont montré que les étudiants qui travaillent plus de 20 heures par semaine ont des résultats scolaires significativement plus faibles. Ce n'est pas le travail qui nuit, c'est la quantité.</div>
+  <div class="bbox-foot">La limite compte autant que la décision de travailler.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 3 : Les effets du travail sur les études et le risque de décrochage</h1>
+<h3 class="subsection">Un lien complexe à bien comprendre</h3>
+<p>Les effets du travail sur la réussite scolaire ne sont pas univoques. Ils dépendent de nombreux facteurs, notamment le nombre d'heures travaillées, le type d'emploi et le profil de l'étudiant. Il est important de comprendre ces nuances pour prendre des décisions éclairées.</p>
+
+<h2 class="section">Les effets positifs observés</h2>
+<p>Un emploi à temps partiel raisonnable peut avoir des effets positifs sur les études :</p>
+<table class="nt">
+  <tr class="gr"><td>● Meilleure organisation personnelle</td></tr>
+  <tr class="gr"><td>● Sentiment de compétence et de valorisation</td></tr>
+  <tr class="gr"><td>● Meilleure motivation à terminer ses études</td></tr>
+</table>
+
+<h2 class="section">Les effets négatifs documentés</h2>
+<p>Lorsque le nombre d'heures de travail est trop élevé, des effets négatifs apparaissent :</p>
+<table class="nt">
+  <tr class="gr"><td>● Baisse des résultats scolaires</td></tr>
+  <tr class="gr"><td>● Moins de temps pour les travaux et les révisions</td></tr>
+  <tr class="gr"><td>● Fatigue accumulée qui nuit à la concentration</td></tr>
+  <tr class="gr"><td>● Stress et sentiment d'être dépassé par les événements</td></tr>
+</table>
+
+<h2 class="section">Le décrochage scolaire — Causes et facteurs de risque</h2>
+<p>Le décrochage scolaire est le fait de quitter l'école avant d'avoir obtenu un diplôme. Parmi ses principaux facteurs de risque, on retrouve :</p>
+<table class="nt">
+  <tr class="gr"><td>● Un emploi occupant trop de place dans la vie</td></tr>
+  <tr class="gr"><td>● Des difficultés scolaires non adressées</td></tr>
+  <tr class="gr"><td>● Un contexte familial difficile</td></tr>
+  <tr class="gr"><td>● Un manque de soutien ou d'encadrement</td></tr>
+</table>
+
+<h2 class="section">Des facteurs de protection contre le décrochage</h2>
+<p>Certains facteurs réduisent le risque de décrochage :</p>
+<table class="nt">
+  <tr class="gr"><td>● Un projet professionnel clair</td></tr>
+  <tr class="gr"><td>● Un entourage soutenant</td></tr>
+  <tr class="gr"><td>● L'accès à des ressources scolaires</td></tr>
+  <tr class="gr"><td>● Un travail en lien avec son domaine d'études</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Le diplôme ou le salaire immédiat ?</div>
+  <div class="bbox-body">Certains jeunes abandonnent leurs études parce qu'un emploi offre immédiatement un salaire intéressant. À court terme, ça semble logique. À long terme, l'absence de diplôme limite souvent les possibilités d'avancement.</div>
+  <div class="bbox-foot">Un revenu maintenant peut coûter plus cher plus tard.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 4 : L'importance du diplôme sur le marché du travail</h1>
+<h3 class="subsection">Diplôme et avenir professionnel</h3>
+<p>Dans le contexte économique actuel, le diplôme est souvent perçu comme une clé d'accès au marché du travail. Il ne garantit pas un emploi, mais il ouvre des portes et influence considérablement les possibilités de carrière et le niveau de revenu.</p>
+
+<h2 class="section">Le diplôme comme signal pour les employeurs</h2>
+<p>Pour les employeurs, le diplôme est un indicateur de compétences, de discipline et de persévérance. Il permet de :</p>
+<table class="nt">
+  <tr class="gr"><td>● Sélectionner les candidats parmi un grand nombre</td></tr>
+  <tr class="gr"><td>● Supposer un niveau de connaissances de base</td></tr>
+  <tr class="gr"><td>● Évaluer la capacité à mener un projet à terme</td></tr>
+</table>
+
+<h2 class="section">Le lien entre diplôme et revenu</h2>
+<p>Des statistiques constantes montrent que les personnes possédant un diplôme postsecondaire gagnent en moyenne un revenu plus élevé que celles qui n'en ont pas. Ce lien s'explique par :</p>
+<table class="nt">
+  <tr class="gr"><td>● L'accès à des emplois mieux rémunérés</td></tr>
+  <tr class="gr"><td>● Des possibilités d'avancement plus nombreuses</td></tr>
+  <tr class="gr"><td>● Une plus grande stabilité d'emploi</td></tr>
+</table>
+
+<h2 class="section">Diplôme et taux de chômage</h2>
+<p>Les personnes sans diplôme sont généralement plus exposées au chômage. Le diplôme agit comme un filet de protection en :</p>
+<table class="nt">
+  <tr class="gr"><td>● Augmentant les possibilités d'emploi</td></tr>
+  <tr class="gr"><td>● Réduisant le temps de recherche d'emploi</td></tr>
+  <tr class="gr"><td>● Facilitant les reconversions professionnelles</td></tr>
+</table>
+
+<h2 class="section">Le diplôme n'est pas tout</h2>
+<p>Cependant, le diplôme n'est pas le seul facteur de succès professionnel. D'autres éléments comptent également :</p>
+<table class="nt">
+  <tr class="gr"><td>● L'expérience de travail</td></tr>
+  <tr class="gr"><td>● Les compétences relationnelles</td></tr>
+  <tr class="gr"><td>● La créativité et la capacité d'adaptation</td></tr>
+</table>
+
+<h2 class="section">Le choix du domaine d'études</h2>
+<p>Le domaine dans lequel on obtient son diplôme influence aussi les perspectives d'emploi. Certains secteurs offrent plus d'emplois et de meilleures conditions que d'autres. Il est important de :</p>
+<table class="nt">
+  <tr class="gr"><td>● S'informer sur les besoins du marché du travail</td></tr>
+  <tr class="gr"><td>● Concilier intérêts personnels et réalités du marché</td></tr>
+  <tr class="gr"><td>● Envisager différentes trajectoires professionnelles</td></tr>
+</table>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 5 : Les coûts réels liés aux études postsecondaires</h1>
+<h3 class="subsection">Au-delà des frais de scolarité</h3>
+<p>Poursuivre des études postsecondaires implique des dépenses souvent plus importantes que ce qu'on imagine. Bien évaluer ces coûts est essentiel pour planifier son financement de façon réaliste.</p>
+
+<h2 class="section">Les frais directement liés aux études</h2>
+<p>Ces dépenses sont directement associées à la scolarité :</p>
+<table class="nt">
+  <tr class="gr"><td>● Les frais de scolarité (droits de scolarité)</td></tr>
+  <tr class="gr"><td>● Les frais afférents (services, sports, associations)</td></tr>
+  <tr class="gr"><td>● Les manuels scolaires et les fournitures</td></tr>
+  <tr class="gr"><td>● Le matériel informatique</td></tr>
+</table>
+
+<h2 class="section">Les frais de vie courante</h2>
+<p>S'y ajoutent les coûts de subsistance, qui varient selon la situation personnelle :</p>
+<table class="nt">
+  <tr class="gr"><td>● Le logement (loyer, résidence étudiante)</td></tr>
+  <tr class="gr"><td>● La nourriture et les repas</td></tr>
+  <tr class="gr"><td>● Le transport</td></tr>
+  <tr class="gr"><td>● Les vêtements et l'hygiène</td></tr>
+</table>
+
+<h2 class="section">Les coûts souvent oubliés</h2>
+<p>Certaines dépenses sont moins visibles mais réelles :</p>
+<table class="nt">
+  <tr class="gr"><td>● Les activités sociales et les sorties</td></tr>
+  <tr class="gr"><td>● Les urgences et les imprévus</td></tr>
+  <tr class="gr"><td>● Les coûts liés aux stages non rémunérés</td></tr>
+</table>
+
+<h2 class="section">Le coût d'opportunité</h2>
+<p>Le coût d'opportunité représente ce à quoi on renonce en choisissant d'étudier plutôt que de travailler à temps plein. Il correspond notamment aux revenus non perçus pendant les années d'études.</p>
+
+<h2 class="section">L'importance de budgéter</h2>
+<p>Établir un budget réaliste permet de mieux anticiper les besoins financiers et d'éviter les dettes inutiles. Un bon budget inclut :</p>
+<table class="nt">
+  <tr class="gr"><td>● Toutes les sources de revenus (travail, aide financière, famille)</td></tr>
+  <tr class="gr"><td>● Toutes les dépenses prévisibles</td></tr>
+  <tr class="gr"><td>● Une réserve pour les imprévus</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Le vrai coût d'un bac</div>
+  <div class="bbox-body">À l'université au Québec, un programme de baccalauréat peut coûter de 20 000 $ à 60 000 $ en incluant tous les frais de vie. Surprenant ? Pourtant, la grande majorité des diplômés estiment que l'investissement en valait la peine.</div>
+  <div class="bbox-foot">Connaître les coûts permet de mieux planifier.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 6 : Les modes de financement des études</h1>
+<h3 class="subsection">Comment payer ses études ?</h3>
+<p>Face aux coûts des études postsecondaires, plusieurs sources de financement s'offrent aux étudiants. Connaître ces options et les combiner intelligemment est essentiel pour éviter un endettement excessif.</p>
+
+<h2 class="section">Les revenus de travail</h2>
+<p>Le travail rémunéré est la première source de revenus pour de nombreux étudiants. Il peut :</p>
+<table class="nt">
+  <tr class="gr"><td>● Couvrir une partie des dépenses courantes</td></tr>
+  <tr class="gr"><td>● Permettre d'éviter ou de limiter les emprunts</td></tr>
+  <tr class="gr"><td>● Contribuer à l'expérience professionnelle</td></tr>
+</table>
+
+<h2 class="section">L'aide financière aux études (gouvernement)</h2>
+<p>Le gouvernement du Québec offre un programme d'aide financière aux études. Ce programme comprend :</p>
+<table class="nt">
+  <tr class="gr"><td>● Des bourses (sommes non remboursables)</td></tr>
+  <tr class="gr"><td>● Des prêts (sommes à rembourser après les études)</td></tr>
+</table>
+<p>L'admissibilité est déterminée selon les revenus de l'étudiant et de sa famille.</p>
+
+<h2 class="section">Les bourses d'études</h2>
+<p>De nombreuses bourses d'excellence ou de besoins sont offertes par :</p>
+<table class="nt">
+  <tr class="gr"><td>● Les établissements d'enseignement</td></tr>
+  <tr class="gr"><td>● Des fondations et entreprises privées</td></tr>
+  <tr class="gr"><td>● Des organismes communautaires</td></tr>
+</table>
+<p>Ces bourses permettent de financer les études sans créer de dettes.</p>
+
+<h2 class="section">L'aide de la famille</h2>
+<p>La contribution financière de la famille peut prendre plusieurs formes :</p>
+<table class="nt">
+  <tr class="gr"><td>● Un hébergement gratuit ou peu coûteux</td></tr>
+  <tr class="gr"><td>● Une aide directe en argent</td></tr>
+  <tr class="gr"><td>● Des repas ou des services en nature</td></tr>
+</table>
+
+<h2 class="section">L'emprunt et les prêts étudiants</h2>
+<p>Certains étudiants ont recours à des prêts pour financer leurs études. Il est important de :</p>
+<table class="nt">
+  <tr class="gr"><td>● Comprendre les conditions de remboursement</td></tr>
+  <tr class="gr"><td>● Calculer le total de la dette à l'obtention du diplôme</td></tr>
+  <tr class="gr"><td>● Limiter les emprunts au minimum nécessaire</td></tr>
+</table>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 7 : L'aide financière aux études — Le programme québécois</h1>
+<h3 class="subsection">Comprendre le système de prêts et bourses</h3>
+<p>Le Programme de prêts et bourses du gouvernement du Québec vise à rendre les études postsecondaires accessibles à tous. Pour en bénéficier, il est important de bien comprendre son fonctionnement.</p>
+
+<h2 class="section">Les critères d'admissibilité</h2>
+<p>Pour être admissible au programme, l'étudiant doit notamment :</p>
+<table class="nt">
+  <tr class="gr"><td>● Être citoyen canadien ou résident permanent</td></tr>
+  <tr class="gr"><td>● Être inscrit à temps plein dans un établissement reconnu</td></tr>
+  <tr class="gr"><td>● Répondre aux critères financiers établis</td></tr>
+</table>
+
+<h2 class="section">Le calcul de l'aide financière</h2>
+<p>L'aide est calculée en fonction des besoins financiers réels de l'étudiant. Elle prend en compte :</p>
+<table class="nt">
+  <tr class="gr"><td>● Les coûts estimés des études</td></tr>
+  <tr class="gr"><td>● Les revenus de l'étudiant et de sa famille</td></tr>
+  <tr class="gr"><td>● Les actifs de l'étudiant</td></tr>
+</table>
+
+<h2 class="section">La distinction prêt/bourse</h2>
+<p>L'aide est divisée en deux parties :</p>
+<table class="nt">
+  <tr class="gr"><td>● La bourse : partie non remboursable de l'aide</td></tr>
+  <tr class="gr"><td>● Le prêt : partie à rembourser après la fin des études</td></tr>
+</table>
+<p>La portion accordée sous forme de bourse dépend du niveau de besoin financier de l'étudiant.</p>
+
+<h2 class="section">Les obligations de l'étudiant bénéficiaire</h2>
+<p>L'étudiant qui reçoit l'aide financière doit :</p>
+<table class="nt">
+  <tr class="gr"><td>● Déclarer avec exactitude ses revenus et sa situation</td></tr>
+  <tr class="gr"><td>● Aviser le programme en cas de changement de situation</td></tr>
+  <tr class="gr"><td>● Rembourser le prêt selon les modalités prévues</td></tr>
+</table>
+
+<h2 class="section">Le remboursement du prêt</h2>
+<p>Le remboursement du prêt débute généralement après la fin des études. Des modalités souples sont prévues :</p>
+<table class="nt">
+  <tr class="gr"><td>● Un délai de grâce après la fin des études</td></tr>
+  <tr class="gr"><td>● Des versements mensuels calculés selon la capacité de remboursement</td></tr>
+  <tr class="gr"><td>● La possibilité de remboursement anticipé sans pénalité</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Bourse ou prêt ?</div>
+  <div class="bbox-body">Beaucoup de gens confondent prêts et bourses. La différence est simple : une bourse est un cadeau. Un prêt, c'est une dette. La bourse ne se rembourse jamais. Le prêt, si.</div>
+  <div class="bbox-foot">Connaître la différence, c'est planifier son avenir financier.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 8 : Mieux se connaître pour faire de bons choix</h1>
+<h3 class="subsection">Intérêts, aptitudes et valeurs professionnelles</h3>
+<p>Choisir un domaine d'études ou une profession ne devrait pas se faire uniquement en fonction du marché du travail ou des attentes de l'entourage. Se connaître soi-même est un préalable essentiel à un parcours scolaire et professionnel satisfaisant.</p>
+
+<h2 class="section">Les intérêts professionnels</h2>
+<p>Les intérêts correspondent aux activités, aux domaines et aux contextes de travail qui nous attirent naturellement. Identifier ses intérêts permet de :</p>
+<table class="nt">
+  <tr class="gr"><td>● Orienter ses choix vers des domaines stimulants</td></tr>
+  <tr class="gr"><td>● Maintenir sa motivation à long terme</td></tr>
+  <tr class="gr"><td>● Trouver du sens dans son travail</td></tr>
+</table>
+
+<h2 class="section">Les aptitudes</h2>
+<p>Les aptitudes sont les capacités naturelles ou acquises qui facilitent la réalisation de certaines tâches. On distingue notamment :</p>
+<table class="nt">
+  <tr class="gr"><td>● Les aptitudes intellectuelles (analyse, raisonnement)</td></tr>
+  <tr class="gr"><td>● Les aptitudes créatives</td></tr>
+  <tr class="gr"><td>● Les aptitudes relationnelles et de communication</td></tr>
+  <tr class="gr"><td>● Les aptitudes manuelles ou techniques</td></tr>
+</table>
+
+<h2 class="section">Les valeurs professionnelles</h2>
+<p>Les valeurs sont les principes qui guident nos choix et auxquels nous accordons de l'importance dans notre vie professionnelle. Parmi les valeurs professionnelles courantes :</p>
+<table class="nt">
+  <tr class="gr"><td>● L'autonomie dans les tâches</td></tr>
+  <tr class="gr"><td>● L'aide aux autres ou l'engagement social</td></tr>
+  <tr class="gr"><td>● Le défi intellectuel</td></tr>
+  <tr class="gr"><td>● La stabilité et la sécurité d'emploi</td></tr>
+</table>
+
+<h2 class="section">Croiser intérêts, aptitudes et marché du travail</h2>
+<p>Le choix d'un domaine d'études gagnant est souvent celui qui réunit :</p>
+<table class="nt">
+  <tr class="gr"><td>● Ce qui nous intéresse</td></tr>
+  <tr class="gr"><td>● Ce pour quoi nous avons des aptitudes</td></tr>
+  <tr class="gr"><td>● Ce pour quoi il existe des débouchés sur le marché</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Aimer ce qu'on fait change tout</div>
+  <div class="bbox-body">Des recherches montrent que les travailleurs qui ont choisi leur domaine en fonction de leurs intérêts sont plus productifs, moins absents et plus satisfaits. Ce n'est pas un luxe de se demander ce qu'on aime. C'est un investissement.</div>
+  <div class="bbox-foot">Se connaître, c'est se préparer à mieux travailler.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 9 : Les ressources d'accompagnement scolaire et professionnel</h1>
+<h3 class="subsection">Des aides disponibles, mais encore sous-utilisées</h3>
+<p>De nombreuses ressources sont disponibles pour soutenir les étudiants dans leur parcours scolaire et professionnel. Ces ressources sont souvent sous-utilisées faute de connaissance ou par hésitation à demander de l'aide.</p>
+
+<h2 class="section">Les ressources à l'école</h2>
+<p>La plupart des établissements scolaires offrent des services de soutien internes :</p>
+<table class="nt">
+  <tr class="gr"><td>● Les conseillers en orientation</td></tr>
+  <tr class="gr"><td>● Les services d'aide aux apprentissages (tutorat, aide aux devoirs)</td></tr>
+  <tr class="gr"><td>● Les psychologues scolaires et les travailleurs sociaux</td></tr>
+</table>
+
+<h2 class="section">Les ressources gouvernementales</h2>
+<p>Des organismes gouvernementaux offrent aussi du soutien aux jeunes :</p>
+<table class="nt">
+  <tr class="gr"><td>● Emploi-Québec (aide à la recherche d'emploi)</td></tr>
+  <tr class="gr"><td>● Les carrefours jeunesse-emploi (CJE)</td></tr>
+  <tr class="gr"><td>● Les centres locaux d'emploi (CLE)</td></tr>
+</table>
+
+<h2 class="section">Les ressources communautaires</h2>
+<p>Des organismes communautaires complètent le filet de soutien :</p>
+<table class="nt">
+  <tr class="gr"><td>● Les maisons de jeunes</td></tr>
+  <tr class="gr"><td>● Les organismes de lutte contre le décrochage</td></tr>
+  <tr class="gr"><td>● Les centres de soutien aux étudiants en difficulté</td></tr>
+</table>
+
+<h2 class="section">L'orientation professionnelle formelle</h2>
+<p>Un conseiller en orientation peut aider à :</p>
+<table class="nt">
+  <tr class="gr"><td>● Clarifier les intérêts et les aptitudes</td></tr>
+  <tr class="gr"><td>● Explorer des pistes de carrière adaptées</td></tr>
+  <tr class="gr"><td>● Établir un plan de formation réaliste</td></tr>
+</table>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 10 : Construire un parcours scolaire réaliste</h1>
+<h3 class="subsection">Planifier sans se limiter</h3>
+<p>Construire un parcours scolaire réaliste ne signifie pas abandonner ses ambitions. Cela signifie les ancrer dans une réflexion lucide sur ses ressources, ses capacités et ses objectifs.</p>
+
+<h2 class="section">Définir ses objectifs</h2>
+<p>La première étape consiste à clarifier ce qu'on veut accomplir. Cela implique de se poser des questions essentielles :</p>
+<table class="nt">
+  <tr class="gr"><td>● Dans quel domaine est-ce que je veux travailler ?</td></tr>
+  <tr class="gr"><td>● Quel type de tâches est-ce que je veux accomplir au quotidien ?</td></tr>
+  <tr class="gr"><td>● Quel mode de vie est-ce que je veux avoir ?</td></tr>
+</table>
+
+<h2 class="section">Informer ses choix</h2>
+<p>Pour faire des choix éclairés, il faut s'informer :</p>
+<table class="nt">
+  <tr class="gr"><td>● Sur les conditions d'admission des programmes d'études</td></tr>
+  <tr class="gr"><td>● Sur les réalités du marché du travail dans le domaine visé</td></tr>
+  <tr class="gr"><td>● Sur les témoignages de professionnels du secteur</td></tr>
+</table>
+
+<h2 class="section">Évaluer ses ressources</h2>
+<p>Construire un parcours réaliste nécessite d'évaluer ses ressources personnelles :</p>
+<table class="nt">
+  <tr class="gr"><td>● Ses ressources financières</td></tr>
+  <tr class="gr"><td>● Son soutien familial et social</td></tr>
+  <tr class="gr"><td>● Ses forces et ses limites scolaires</td></tr>
+</table>
+
+<h2 class="section">Accepter les imprévus</h2>
+<p>Un parcours scolaire ne se déroule jamais exactement comme prévu. Il est important d'accepter que :</p>
+<table class="nt">
+  <tr class="gr"><td>● Les intérêts peuvent évoluer</td></tr>
+  <tr class="gr"><td>● Des changements de programme ou d'orientation sont possibles</td></tr>
+  <tr class="gr"><td>● Les obstacles peuvent devenir des opportunités d'apprentissage</td></tr>
+</table>
+
+<h2 class="section">Se donner le droit à l'essai</h2>
+<p>Construire son parcours, c'est aussi essayer, se tromper et recommencer. Les personnes qui réussissent leur vie professionnelle ne sont pas celles qui n'ont jamais échoué. Ce sont celles qui ont appris de leurs expériences et qui ont persévéré.</p>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Beaucoup de chemins mènent au même but</div>
+  <div class="bbox-body">Il n'existe pas un seul chemin pour atteindre un objectif professionnel. La formation professionnelle, le cégep, l'université, les études à temps partiel, les programmes alternance travail-études : tous peuvent mener au même endroit, par des chemins différents.</div>
+  <div class="bbox-foot">Le bon chemin est celui qui te convient, pas celui qui convient aux autres.</div>
+</div>
+
+</div>
+<script>
+  const rows = () => document.querySelectorAll('tr.gr');
+  document.querySelectorAll('tr.gr').forEach(row => {
+    row.addEventListener('click', () => { row.classList.toggle('on'); updateCounter(); });
+  });
+  function revealAll() { rows().forEach(r => r.classList.add('on')); updateCounter(); }
+  function hideAll() { rows().forEach(r => r.classList.remove('on')); updateCounter(); }
+  function updateCounter() {
+    const total = rows().length;
+    const shown = document.querySelectorAll('tr.gr.on').length;
+    document.getElementById('ctr').textContent = `(${shown} / ${total} révélées)`;
+  }
+  updateCounter();
+</script>
+</body>
+</html>

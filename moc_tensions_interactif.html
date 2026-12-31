@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>MOC – Tensions et conflits – Notes interactives</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 16px; line-height: 1.6; color: #111; background: #d0d0d0; }
+  .topbar { position: fixed; top: 0; left: 0; right: 0; background: #1a1a2e; color: #fff; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; z-index: 200; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+  .topbar-title { font-size: 15px; font-weight: 700; }
+  .counter { font-size: 13px; color: #aac4ff; margin-left: 12px; font-weight: 400; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn { background: #4a90d9; color: #fff; border: none; padding: 7px 16px; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: 600; transition: background .15s; }
+  .btn:hover { background: #2f72b8; }
+  .btn.danger { background: #b03030; }
+  .btn.danger:hover { background: #8c2020; }
+  .page { max-width: 860px; margin: 72px auto 50px; background: #fff; padding: 50px 64px 60px; box-shadow: 0 4px 24px rgba(0,0,0,.18); }
+  h1.chapter { font-size: 21px; font-weight: 900; text-transform: uppercase; letter-spacing: .4px; margin: 44px 0 6px; border-bottom: 2px solid #111; padding-bottom: 4px; }
+  h1.chapter:first-of-type { margin-top: 0; }
+  h2.section { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .3px; margin: 26px 0 7px; }
+  h3.subsection { font-size: 15px; font-weight: 700; margin: 14px 0 6px; }
+  p { text-align: justify; margin-bottom: 9px; }
+  ul.clist { margin: 4px 0 10px 28px; }
+  ul.clist li { margin-bottom: 2px; }
+  hr.div { border: none; border-top: 2px solid #ccc; margin: 44px 0; }
+  table.nt { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  table.nt td { border: 1px solid #555; padding: 6px 12px; vertical-align: middle; font-size: 15px; }
+  tr.gr td { background: #b5b5b5; color: #b5b5b5; cursor: pointer; user-select: none; transition: background .18s, color .18s; }
+  tr.gr:hover td { background: #a0a0a0; color: #a0a0a0; }
+  tr.gr.on td { background: #eeeeee; color: #111; cursor: pointer; }
+  tr.gr.on:hover td { background: #e2e2e2; }
+  td.vide { background: #888 !important; color: #888 !important; cursor: default !important; }
+  tr.gr.on td.vide { background: #888 !important; color: #888 !important; }
+  .bbox { background: #111; color: #fff; border-radius: 8px; padding: 20px 32px; margin: 16px 0 18px; text-align: center; }
+  .bbox-title { font-style: italic; font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+  .bbox-body { font-style: italic; font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+  .bbox-foot { font-style: italic; font-weight: 600; font-size: 14px; }
+  .bbox-foot::before { content: '↪ '; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><span class="topbar-title">📚 MOC — Tensions et conflits — Notes interactives</span><span class="counter" id="ctr"></span></div>
+  <div class="btn-group">
+    <button class="btn" onclick="revealAll()">Tout révéler</button>
+    <button class="btn danger" onclick="hideAll()">Tout masquer</button>
+  </div>
+</div>
+<div class="page">
+
+<h1 class="chapter">Chapitre 1 : Les causes des tensions et des conflits dans le monde</h1>
+<h3 class="subsection">Des rivalités aux multiples origines</h3>
+<p>Les tensions et les conflits dans le monde ne surgissent pas de façon soudaine. Ils résultent le plus souvent d'une accumulation de facteurs historiques, économiques, politiques et identitaires. Comprendre les causes des conflits est essentiel pour mieux cerner les enjeux du monde contemporain et entrevoir des pistes de résolution.</p>
+
+<h2 class="section">Les causes politiques</h2>
+<p>De nombreuses tensions naissent de rivalités politiques entre États ou à l'intérieur d'un même État. Parmi les causes politiques les plus fréquentes, on retrouve :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des désaccords sur les frontières territoriales</td></tr>
+  <tr class="gr"><td>• Des revendications d'autonomie ou d'indépendance</td></tr>
+  <tr class="gr"><td>• La lutte pour le contrôle du pouvoir politique</td></tr>
+  <tr class="gr"><td>• Des régimes autoritaires qui répriment une partie de la population</td></tr>
+</table>
+
+<h2 class="section">Les causes économiques</h2>
+<p>Les inégalités économiques et la compétition pour les ressources naturelles sont également des sources importantes de conflits. Ces tensions économiques peuvent mener à :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des rivalités pour le contrôle des ressources (pétrole, eau, minerais)</td></tr>
+  <tr class="gr"><td>• Des guerres commerciales entre grandes puissances</td></tr>
+  <tr class="gr"><td>• Des soulèvements populaires liés à la pauvreté et aux inégalités</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Une guerre pour des îles vides</div>
+  <div class="bbox-body">En 1982, l'Argentine et le Royaume-Uni se sont affrontés pour les îles Falkland/Malouines, des îles quasi-inhabitées de l'Atlantique Sud. Au-delà du territoire, il s'agissait de ressources potentielles, de prestige et de politique intérieure.<br><em>Les guerres ne se font pas toujours pour ce qu'on voit.</em></div>
+  <div class="bbox-foot">Derrière chaque conflit se cachent des enjeux économiques et politiques.</div>
+</div>
+
+<h2 class="section">Les causes identitaires</h2>
+<p>Les conflits identitaires opposent des groupes qui se distinguent par :</p>
+<table class="nt">
+  <tr class="gr"><td>• Leur religion</td></tr>
+  <tr class="gr"><td>• Leur appartenance ethnique</td></tr>
+  <tr class="gr"><td>• Leur langue ou leur culture</td></tr>
+</table>
+<p>Ces tensions identitaires peuvent être exacerbées par des politiques d'exclusion ou par une histoire marquée par la domination et l'oppression.</p>
+
+<h2 class="section">Les causes environnementales</h2>
+<p>Des facteurs environnementaux peuvent aussi générer des tensions. La rareté de ressources essentielles comme :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'eau potable</td></tr>
+  <tr class="gr"><td>• Les terres arables</td></tr>
+  <tr class="gr"><td>• Les espaces habitables</td></tr>
+</table>
+<p>peut provoquer des déplacements de populations et alimenter des conflits entre groupes ou entre États voisins.</p>
+
+<h2 class="section">Des causes souvent combinées</h2>
+<p>Dans la réalité, les conflits résultent rarement d'une seule cause. La plupart du temps, plusieurs facteurs se combinent et se renforcent mutuellement. Un conflit territorial peut ainsi être alimenté par des tensions identitaires, des enjeux économiques et une histoire de domination politique.</p>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 2 : Les moyens de prévenir et de résoudre les conflits</h1>
+<h3 class="subsection">Agir avant la violence, agir pour la paix</h3>
+<p>Face aux tensions et aux conflits qui déchirent de nombreuses régions du monde, des acteurs internationaux, gouvernementaux et non gouvernementaux cherchent à prévenir l'escalade de la violence et à trouver des solutions durables. Ces interventions peuvent prendre différentes formes selon la nature du conflit et le moment de l'intervention.</p>
+
+<h2 class="section">La diplomatie — Négocier avant de combattre</h2>
+<p>La diplomatie est le premier outil utilisé pour prévenir ou résoudre les conflits. Elle consiste à établir et maintenir des relations entre les États par :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des négociations directes</td></tr>
+  <tr class="gr"><td>• Des accords bilatéraux ou multilatéraux</td></tr>
+  <tr class="gr"><td>• Des sommets et rencontres au niveau des dirigeants</td></tr>
+</table>
+<p>La diplomatie cherche à trouver des solutions acceptables pour les parties en conflit sans recourir à la force.</p>
+
+<h2 class="section">La médiation internationale</h2>
+<p>Lorsque les deux parties ne parviennent pas à s'entendre directement, un tiers peut jouer le rôle de médiateur. La médiation peut être assurée par :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des organisations internationales (ONU, Union africaine)</td></tr>
+  <tr class="gr"><td>• Des États neutres</td></tr>
+  <tr class="gr"><td>• Des personnalités reconnues</td></tr>
+</table>
+<p>Le médiateur aide les parties à dialoguer, propose des compromis et veille à ce que les discussions se déroulent dans le respect mutuel.</p>
+
+<h2 class="section">Les sanctions économiques</h2>
+<p>Les sanctions économiques sont des mesures imposées à un État pour exercer une pression sans recourir à la force militaire. Elles peuvent prendre la forme :</p>
+<table class="nt">
+  <tr class="gr"><td>• D'embargos commerciaux</td></tr>
+  <tr class="gr"><td>• De gels d'avoirs</td></tr>
+  <tr class="gr"><td>• De restrictions financières</td></tr>
+</table>
+<p>Ces mesures visent à contraindre un gouvernement à modifier ses comportements, sans déclencher un conflit armé.</p>
+
+<h2 class="section">Les traités et accords de paix</h2>
+<p>Les traités de paix formalisent la fin d'un conflit et établissent les conditions d'un retour à la stabilité. Ils peuvent inclure :</p>
+<table class="nt">
+  <tr class="gr"><td>• La délimitation des frontières</td></tr>
+  <tr class="gr"><td>• Le retrait des forces armées</td></tr>
+  <tr class="gr"><td>• Des mécanismes de réconciliation</td></tr>
+</table>
+
+<h2 class="section">Les organisations internationales pour la paix</h2>
+<p>Des organisations comme l'ONU ont pour mission de maintenir la paix et la sécurité internationale. Leurs outils comprennent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les missions de maintien de la paix (casques bleus)</td></tr>
+  <tr class="gr"><td>• Les résolutions du Conseil de sécurité</td></tr>
+  <tr class="gr"><td>• La médiation et l'arbitrage</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Des soldats qui ne combattent pas</div>
+  <div class="bbox-body">Les Casques bleus de l'ONU sont déployés dans des zones de conflit, mais leur mission n'est pas de combattre. Ils observent, protègent les civils, facilitent les négociations et permettent de calmer les tensions.<br><em>Maintenir la paix, ce n'est pas gagner la guerre.</em></div>
+  <div class="bbox-foot">La présence d'observateurs internationaux peut réduire la violence.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 3 : Les formes de conflits armés</h1>
+<h3 class="subsection">Des guerres qui changent de visage</h3>
+<p>Les conflits armés ont considérablement évolué au cours du XXe siècle et du début du XXIe siècle. La nature des guerres, les acteurs impliqués et les méthodes utilisées se sont transformés. Pour comprendre les tensions actuelles, il est important de distinguer les différentes formes que peuvent prendre les conflits armés.</p>
+
+<h2 class="section">Les guerres entre États</h2>
+<p>La guerre interétatique est le conflit armé classique opposant deux États ou plus. Ces guerres impliquent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des armées nationales organisées</td></tr>
+  <tr class="gr"><td>• Des déclarations de guerre officielles</td></tr>
+  <tr class="gr"><td>• Des objectifs territoriaux ou politiques clairement définis</td></tr>
+</table>
+
+<h2 class="section">Les guerres civiles</h2>
+<p>Les guerres civiles opposent des groupes armés à l'intérieur d'un même État. Elles peuvent être :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des conflits entre factions politiques rivales</td></tr>
+  <tr class="gr"><td>• Des guerres de sécession</td></tr>
+  <tr class="gr"><td>• Des affrontements ethniques ou religieux</td></tr>
+</table>
+<p>Ces conflits internes sont souvent difficiles à résoudre, car ils impliquent des populations civiles et peuvent s'étendre sur de nombreuses années.</p>
+
+<h2 class="section">Le terrorisme</h2>
+<p>Le terrorisme est une forme de violence visant à provoquer la peur pour atteindre des objectifs politiques ou idéologiques. Il peut être :</p>
+<table class="nt">
+  <tr class="gr"><td>• D'origine nationale ou internationale</td></tr>
+  <tr class="gr"><td>• Perpétré par des groupes armés organisés</td></tr>
+  <tr class="gr"><td>• Ciblant des civils ou des institutions gouvernementales</td></tr>
+</table>
+
+<h2 class="section">Les conflits asymétriques</h2>
+<p>Un conflit asymétrique oppose des acteurs aux forces très inégales. On l'observe souvent entre une armée régulière puissante et des groupes armés non étatiques utilisant des tactiques de guérilla, des attentats ou d'autres formes de combat non conventionnel.</p>
+
+<h2 class="section">La guerre cybernétique</h2>
+<p>La cybernétique est une nouvelle forme de conflit utilisant des systèmes informatiques pour :</p>
+<table class="nt">
+  <tr class="gr"><td>• Paralyser des infrastructures essentielles</td></tr>
+  <tr class="gr"><td>• Voler des informations sensibles</td></tr>
+  <tr class="gr"><td>• Semer la désinformation</td></tr>
+</table>
+
+<h2 class="section">Les conflits par procuration</h2>
+<p>Les guerres par procuration se déroulent lorsque des puissances étrangères soutiennent des groupes armés dans un autre pays pour servir leurs propres intérêts, sans s'impliquer directement militairement.</p>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 4 : Les conséquences des tensions et des conflits</h1>
+<h3 class="subsection">Des impacts durables sur les populations et les territoires</h3>
+<p>Les conflits armés, qu'ils opposent des États ou des groupes à l'intérieur d'un pays, ont des conséquences profondes sur les populations, les territoires et les relations internationales. Ces conséquences touchent l'ensemble des aspects de la vie des individus et des sociétés touchés.</p>
+
+<h2 class="section">Les conséquences humaines</h2>
+<p>Les conflits entraînent des pertes humaines considérables. Ils touchent directement :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les civils tués ou blessés</td></tr>
+  <tr class="gr"><td>• Les personnes déplacées ou réfugiées</td></tr>
+  <tr class="gr"><td>• Les populations soumises à la violence et aux traumatismes</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — La majorité des victimes sont des civils</div>
+  <div class="bbox-body">Au XXe siècle, les guerres faisaient surtout des victimes parmi les soldats. Aujourd'hui, dans les conflits contemporains, on estime que la majorité des victimes sont des civils.<br><em>La guerre moderne frappe d'abord ceux qui ne combattent pas.</em></div>
+  <div class="bbox-foot">Les conséquences humaines des conflits dépassent les champs de bataille.</div>
+</div>
+
+<h2 class="section">Les déplacements forcés de population</h2>
+<p>Les conflits provoquent des déplacements massifs de personnes fuyant la violence. Ces déplacements génèrent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des crises humanitaires dans les pays d'accueil</td></tr>
+  <tr class="gr"><td>• Des camps de réfugiés souvent précaires</td></tr>
+  <tr class="gr"><td>• Des tensions sociales liées à l'intégration</td></tr>
+</table>
+
+<h2 class="section">Les conséquences économiques</h2>
+<p>Les conflits armés causent des dommages économiques considérables. Ils détruisent les infrastructures et entravent :</p>
+<table class="nt">
+  <tr class="gr"><td>• La production économique</td></tr>
+  <tr class="gr"><td>• Le commerce et les échanges</td></tr>
+  <tr class="gr"><td>• L'investissement et le développement</td></tr>
+</table>
+<p>La reconstruction après un conflit requiert des ressources importantes et peut prendre des décennies.</p>
+
+<h2 class="section">Les conséquences environnementales</h2>
+<p>Les guerres peuvent causer des destructions environnementales majeures. Elles entraînent :</p>
+<table class="nt">
+  <tr class="gr"><td>• La contamination des sols et des eaux</td></tr>
+  <tr class="gr"><td>• La destruction des ressources naturelles</td></tr>
+  <tr class="gr"><td>• Des dommages à long terme pour les écosystèmes</td></tr>
+</table>
+
+<h2 class="section">Les conséquences politiques</h2>
+<p>Les conflits peuvent déstabiliser les institutions politiques et provoquer :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'effondrement de gouvernements</td></tr>
+  <tr class="gr"><td>• L'émergence de régimes autoritaires</td></tr>
+  <tr class="gr"><td>• Des divisions durables au sein des sociétés</td></tr>
+</table>
+
+<h2 class="section">Les conséquences psychologiques</h2>
+<p>Les populations touchées par les conflits souffrent souvent de traumatismes durables. Ces impacts psychologiques incluent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des troubles post-traumatiques</td></tr>
+  <tr class="gr"><td>• La perte de confiance envers les institutions</td></tr>
+  <tr class="gr"><td>• La difficulté à reconstruire un tissu social</td></tr>
+</table>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 5 : Les interventions internationales dans les conflits</h1>
+<h3 class="subsection">Intervenir pour protéger ou pour préserver la paix</h3>
+<p>Face aux conflits armés, la communauté internationale peut décider d'intervenir pour protéger les populations civiles, rétablir l'ordre ou permettre la reconstruction. Ces interventions prennent différentes formes et soulèvent des questions éthiques complexes.</p>
+
+<h2 class="section">Les missions de maintien de la paix</h2>
+<p>Les missions de maintien de la paix de l'ONU sont déployées dans des zones de conflit pour :</p>
+<table class="nt">
+  <tr class="gr"><td>• Surveiller le respect des cessez-le-feu</td></tr>
+  <tr class="gr"><td>• Protéger les populations civiles</td></tr>
+  <tr class="gr"><td>• Faciliter l'acheminement de l'aide humanitaire</td></tr>
+</table>
+<p>Ces missions sont composées de soldats volontaires fournis par différents pays membres de l'ONU.</p>
+
+<h2 class="section">L'intervention humanitaire</h2>
+<p>L'intervention humanitaire consiste à apporter une aide d'urgence aux populations touchées par les conflits. Elle peut comprendre :</p>
+<table class="nt">
+  <tr class="gr"><td>• La distribution de nourriture et d'eau</td></tr>
+  <tr class="gr"><td>• Les soins médicaux d'urgence</td></tr>
+  <tr class="gr"><td>• L'accueil et la protection des réfugiés</td></tr>
+</table>
+
+<h2 class="section">Les interventions militaires autorisées</h2>
+<p>Dans certains cas, le Conseil de sécurité de l'ONU peut autoriser une intervention militaire pour mettre fin à un conflit ou protéger des civils. Ces interventions sont encadrées par :</p>
+<table class="nt">
+  <tr class="gr"><td>• Une résolution du Conseil de sécurité</td></tr>
+  <tr class="gr"><td>• Des règles d'engagement précises</td></tr>
+  <tr class="gr"><td>• Un mandat limité dans le temps</td></tr>
+</table>
+
+<h2 class="section">La responsabilité de protéger (R2P)</h2>
+<p>Le principe de responsabilité de protéger établit que la communauté internationale a le devoir d'intervenir lorsqu'un État ne protège pas, ou pire encore, menace ses propres citoyens. Ce principe soulève des débats importants sur :</p>
+<table class="nt">
+  <tr class="gr"><td>• La souveraineté des États</td></tr>
+  <tr class="gr"><td>• Les limites du droit d'ingérence</td></tr>
+  <tr class="gr"><td>• L'efficacité des interventions</td></tr>
+</table>
+
+<h2 class="section">Les limites des interventions internationales</h2>
+<p>Les interventions internationales ne sont pas toujours efficaces. Leurs limites sont nombreuses :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les intérêts politiques des grandes puissances</td></tr>
+  <tr class="gr"><td>• Le risque d'enlisement militaire</td></tr>
+  <tr class="gr"><td>• La difficulté à assurer une paix durable</td></tr>
+</table>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 6 : Le rôle des acteurs dans les conflits et la recherche de paix</h1>
+<h3 class="subsection">Des acteurs multiples avec des intérêts différents</h3>
+<p>Les conflits contemporains impliquent de nombreux acteurs dont les intérêts, les ressources et les stratégies diffèrent. Comprendre ces acteurs est essentiel pour analyser la dynamique des conflits et les possibilités de résolution.</p>
+
+<h2 class="section">Les États — Des acteurs centraux mais divisés</h2>
+<p>Les États demeurent les principaux acteurs des relations internationales. Dans les conflits, ils peuvent jouer différents rôles :</p>
+<table class="nt">
+  <tr class="gr"><td>• Parties au conflit</td></tr>
+  <tr class="gr"><td>• Médiateurs ou facilitateurs de paix</td></tr>
+  <tr class="gr"><td>• Contributeurs à des missions de maintien de la paix</td></tr>
+</table>
+
+<h2 class="section">Les organisations internationales</h2>
+<p>Des organisations comme l'ONU, l'OTAN ou l'Union africaine jouent un rôle important dans la gestion des conflits. Elles fournissent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des cadres pour la négociation</td></tr>
+  <tr class="gr"><td>• Des forces de maintien de la paix</td></tr>
+  <tr class="gr"><td>• Une légitimité internationale aux interventions</td></tr>
+</table>
+
+<h2 class="section">Les groupes armés non étatiques</h2>
+<p>Dans de nombreux conflits contemporains, des acteurs non étatiques jouent un rôle majeur. Parmi eux :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les groupes rebelles ou insurgés</td></tr>
+  <tr class="gr"><td>• Les organisations terroristes</td></tr>
+  <tr class="gr"><td>• Les milices armées</td></tr>
+</table>
+
+<h2 class="section">Les organisations humanitaires</h2>
+<p>Des organisations comme la Croix-Rouge, Médecins sans frontières ou le HCR interviennent dans les zones de conflit pour :</p>
+<table class="nt">
+  <tr class="gr"><td>• Protéger et aider les civils</td></tr>
+  <tr class="gr"><td>• Apporter des soins médicaux</td></tr>
+  <tr class="gr"><td>• Défendre les droits des réfugiés</td></tr>
+</table>
+
+<h2 class="section">Les médias</h2>
+<p>Les médias jouent un rôle croissant dans les conflits contemporains. Ils influencent :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'opinion publique mondiale</td></tr>
+  <tr class="gr"><td>• Les décisions politiques</td></tr>
+  <tr class="gr"><td>• La pression internationale sur les belligérants</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — La caméra comme arme</div>
+  <div class="bbox-body">Pendant la Guerre du Golfe (1991), les chaînes d'information en continu retransmettaient les frappes militaires en direct. L'opinion publique pouvait suivre la guerre comme un spectacle.<br>Cette médiatisation a changé les relations entre guerre, politique et société.</div>
+  <div class="bbox-foot">Les médias peuvent influencer l'issue d'un conflit sans tirer un seul coup de feu.</div>
+</div>
+
+<h2 class="section">Les populations civiles</h2>
+<p>Les populations civiles sont à la fois les principales victimes des conflits et des acteurs potentiels de la paix. Les mouvements populaires, les résistances pacifiques et les sociétés civiles locales jouent souvent un rôle clé dans la résolution durable des conflits.</p>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 7 : Les enjeux actuels et les perspectives de paix</h1>
+<h3 class="subsection">Vers un monde plus pacifique ?</h3>
+<p>Malgré les nombreux efforts déployés pour résoudre les conflits, le monde contemporain demeure marqué par de nombreuses tensions persistantes. Pour comprendre les perspectives de paix, il faut analyser les enjeux actuels et les défis à surmonter.</p>
+
+<h2 class="section">Des conflits persistants malgré les efforts de paix</h2>
+<p>De nombreux conflits continuent de déchirer des régions entières. Parmi les zones les plus touchées, on retrouve :</p>
+<table class="nt">
+  <tr class="gr"><td>• Le Moyen-Orient</td></tr>
+  <tr class="gr"><td>• L'Afrique sub-saharienne</td></tr>
+  <tr class="gr"><td>• Certaines régions d'Asie centrale</td></tr>
+</table>
+<p>Ces conflits sont souvent alimentés par la compétition pour les ressources, les tensions identitaires et des intérêts géopolitiques divergents.</p>
+
+<h2 class="section">Le risque de prolifération nucléaire</h2>
+<p>La diffusion des armes nucléaires représente une menace importante pour la paix mondiale. La prolifération nucléaire suscite des inquiétudes en raison :</p>
+<table class="nt">
+  <tr class="gr"><td>• Du risque d'utilisation par des régimes instables</td></tr>
+  <tr class="gr"><td>• De la possibilité d'accidents ou d'erreurs</td></tr>
+  <tr class="gr"><td>• De la course aux armements qu'elle alimente</td></tr>
+</table>
+
+<h2 class="section">Le terrorisme international</h2>
+<p>Le terrorisme international représente une menace difficile à contrer. Les groupes terroristes opèrent souvent dans plusieurs pays, ce qui complique :</p>
+<table class="nt">
+  <tr class="gr"><td>• La coordination des réponses</td></tr>
+  <tr class="gr"><td>• L'identification et le suivi des acteurs</td></tr>
+  <tr class="gr"><td>• La prévention des attaques</td></tr>
+</table>
+
+<h2 class="section">De nouveaux espoirs pour la paix</h2>
+<p>Malgré les défis, certains signes permettent d'espérer. Des progrès ont été réalisés dans :</p>
+<table class="nt">
+  <tr class="gr"><td>• La conclusion d'accords de paix dans certaines régions</td></tr>
+  <tr class="gr"><td>• Le renforcement des mécanismes de résolution des conflits</td></tr>
+  <tr class="gr"><td>• La reconnaissance croissante des droits humains</td></tr>
+</table>
+
+<h2 class="section">Le rôle de la justice internationale</h2>
+<p>La Cour pénale internationale (CPI) et d'autres tribunaux internationaux jouent un rôle dans la responsabilisation des auteurs de crimes de guerre. Ils contribuent à :</p>
+<table class="nt">
+  <tr class="gr"><td>• Dissuader les violations graves des droits humains</td></tr>
+  <tr class="gr"><td>• Offrir une forme de justice aux victimes</td></tr>
+  <tr class="gr"><td>• Établir des normes internationales de comportement</td></tr>
+</table>
+
+<h2 class="section">La construction de la paix à long terme</h2>
+<p>La paix durable ne se construit pas uniquement par l'arrêt des combats. Elle nécessite :</p>
+<table class="nt">
+  <tr class="gr"><td>• La réconciliation entre les parties</td></tr>
+  <tr class="gr"><td>• La reconstruction économique et sociale</td></tr>
+  <tr class="gr"><td>• Le respect des droits de toutes les populations</td></tr>
+</table>
+<p>La construction de la paix est un processus de longue durée qui exige l'engagement de toute la société.</p>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — La paix, un processus jamais terminé</div>
+  <div class="bbox-body">En Afrique du Sud, la fin de l'apartheid en 1994 a été saluée dans le monde entier. Mais la réconciliation sociale, les inégalités économiques et les tensions persistantes montrent que la fin d'un conflit n'est que le début de la paix.</div>
+  <div class="bbox-foot">Mettre fin à la guerre ne signifie pas construire la paix.</div>
+</div>
+
+</div>
+<script>
+  const rows = () => document.querySelectorAll('tr.gr');
+  document.querySelectorAll('tr.gr').forEach(row => {
+    row.addEventListener('click', () => { row.classList.toggle('on'); updateCounter(); });
+  });
+  function revealAll() { rows().forEach(r => r.classList.add('on')); updateCounter(); }
+  function hideAll() { rows().forEach(r => r.classList.remove('on')); updateCounter(); }
+  function updateCounter() {
+    const total = rows().length;
+    const shown = document.querySelectorAll('tr.gr.on').length;
+    document.getElementById('ctr').textContent = `(${shown} / ${total} révélées)`;
+  }
+  updateCounter();
+</script>
+</body>
+</html>

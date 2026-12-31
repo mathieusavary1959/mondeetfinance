@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONDE & FINANCE+</title>
+    <style>
+        :root {
+            --m-blue: #00D2FF;        
+            --f-emerald: #008250;    
+            --n-black: #050505;
+            --n-grey: #141414;
+            --neon-shadow: 0 35px 60px -10px rgba(0, 210, 255, 0.5);
+            /* Effet néon spécifique pour la fenêtre PIN */
+            --pin-neon: 0 0 30px rgba(0, 210, 255, 0.4), 0 0 60px rgba(0, 210, 255, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--n-black);
+            background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('hero_bg.png');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* NAVIGATION */
+        nav {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4%;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%);
+            backdrop-filter: blur(5px);
+        }
+
+        .logo { 
+            font-size: 2.8rem; 
+            font-weight: 900; 
+            text-decoration: none; 
+            letter-spacing: -1.5px;
+            display: flex;
+            align-items: center;
+        }
+        .logo .t-monde { color: var(--m-blue); text-transform: uppercase; }
+        .logo .t-and { color: white; margin: 0 8px; font-weight: 300; }
+        .logo .t-finance { color: var(--f-emerald); text-transform: uppercase; }
+        .logo .t-plus { 
+            color: white; 
+            margin-left: 5px;
+            font-weight: 900;
+            animation: pulse-plus-subtle 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-plus-subtle {
+            0%, 100% { transform: scale(1); text-shadow: 0 0 5px rgba(255,255,255,0.3); }
+            50% { transform: scale(1.08); text-shadow: 0 0 15px rgba(255,255,255,0.7); }
+        }
+
+        .digital-clock {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .badge-recup {
+            border: 2px solid var(--m-blue);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 900;
+            text-transform: uppercase;
+            animation: pulse-badge-blue 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-badge-blue {
+            0% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.6); border-color: var(--m-blue); background: rgba(0, 210, 255, 0.05); }
+            50% { box-shadow: 0 0 20px 5px rgba(0, 210, 255, 0.4); border-color: #80e8ff; background: rgba(0, 210, 255, 0.15); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0); border-color: var(--m-blue); background: rgba(0, 210, 255, 0.05); }
+        }
+
+        .hero-spacer { height: 32vh; }
+        .main-container { padding: 0 3% 100px; position: relative; z-index: 20; }
+        
+        .row-title { 
+            font-size: 1.6rem; 
+            margin: 60px 0 25px 0; 
+            padding-left: 15px; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+        .title-monde { border-left: 6px solid var(--m-blue); }
+
+        /* GRILLE FORCÉE À 4 COLONNES */
+        .netflix-grid { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px; 
+            margin-bottom: 20px; 
+        }
+
+        @media (max-width: 1400px) { .netflix-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 1000px) { .netflix-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        .card {
+            position: relative;
+            aspect-ratio: 16/9;
+            background: var(--n-grey);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+
+        .card:hover { 
+            transform: translateY(-12px) scale(1.04); 
+            z-index: 30; 
+            box-shadow: var(--neon-shadow);
+            border-color: var(--m-blue);
+        }
+
+        .card-img { 
+            width: 100%; height: 100%; 
+            background-size: cover; background-position: center; 
+            filter: brightness(0.65);
+            transition: 0.5s ease;
+        }
+        .card:hover .card-img { filter: brightness(1); }
+
+        .card-details { position: absolute; bottom: 0; width: 100%; padding: 22px; background: linear-gradient(to top, rgba(0,0,0,1) 35%, transparent); }
+        .card-title { font-weight: 700; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* PIN SCREEN AVEC EFFET NÉON RÉTABLI */
+        #pin-screen {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 9999;
+            display: none; align-items: center; justify-content: center; backdrop-filter: blur(15px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .pin-container {
+            text-align: center; background: #000; padding: 50px; border-radius: 15px;
+            border: 1px solid var(--m-blue); /* Bordure bleue */
+            width: 420px;
+            box-shadow: var(--pin-neon); /* L'effet Néon bleuté */
+            animation: slideUp 0.4s cubic-bezier(0.17, 0.84, 0.44, 1);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .pin-inputs { display: flex; gap: 15px; justify-content: center; margin-bottom: 35px; }
+        .pin-inputs input {
+            width: 65px; height: 85px; background: #0a0a0a; border: 1px solid #333;
+            border-radius: 8px; color: white; font-size: 2.5rem; text-align: center; -webkit-text-security: disc;
+            transition: all 0.3s;
+        }
+        .pin-inputs input:focus { 
+            border-color: var(--m-blue); 
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.4); 
+            outline: none; 
+        }
+
+        .btn-cancel { background: none; color: #555; border: none; cursor: pointer; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; transition: 0.3s; }
+        .btn-cancel:hover { color: white; }
+
+        .shake { animation: shake 0.4s ease-in-out; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-12px); } 75% { transform: translateX(12px); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="pin-screen">
+        <div class="pin-container" id="pin-box">
+            <h2 style="margin-bottom: 30px; text-transform: uppercase; font-size: 1.1rem; letter-spacing: 4px; font-weight: 300; color: var(--m-blue);">Sécurité</h2>
+            <div class="pin-inputs">
+                <input type="password" maxlength="1" class="pin-digit" inputmode="numeric">
+                <input type="password" maxlength="1" class="pin-digit" inputmode="numeric">
+                <input type="password" maxlength="1" class="pin-digit" inputmode="numeric">
+                <input type="password" maxlength="1" class="pin-digit" inputmode="numeric">
+            </div>
+            <button class="btn-cancel" onclick="closePin()">Accès refusé / Annuler</button>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#" class="logo">
+            <span class="t-monde">Monde</span>
+            <span class="t-and">&</span>
+            <span class="t-finance">Finance</span>
+            <span class="t-plus">+</span>
+        </a>
+        <div id="clock" class="digital-clock">00:00:00</div>
+        <div class="badge-recup">Récupération Jour 7</div>
+    </nav>
+
+    <div class="hero-spacer"></div>
+
+    <div class="main-container">
+        <h2 class="row-title title-monde">Accès Rapide</h2>
+        <div class="netflix-grid">
+            <div class="card" onclick="openPin('1959', 'https://mozaikportail.ca/')">
+                <div class="card-img" style="background-image: url('mozaikportail.png');"></div>
+                <div class="card-details"><div class="card-title">Mozaïk portail</div></div>
+            </div>
+
+            <a href="bibliotheque11mars2026.html" class="card">
+                <div class="card-img" style="background-image: url('biblio_cover.jpg');"></div>
+                <div class="card-details"><div class="card-title">Biblio+</div></div>
+            </a>
+
+            <a href="https://www.google.com/?safe=active&ssui=on" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('google.png');"></div>
+                <div class="card-details"><div class="card-title">Accéder à Google</div></div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').textContent = now.toLocaleTimeString('fr-FR');
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        let currentCode = ""; let currentTarget = "";
+        function openPin(code, url) {
+            currentCode = code; currentTarget = url;
+            document.getElementById('pin-screen').style.display = 'flex';
+            setTimeout(() => { document.querySelectorAll('.pin-digit')[0].focus(); }, 100);
+        }
+        function closePin() { document.getElementById('pin-screen').style.display = 'none'; resetInputs(); }
+        function resetInputs() { document.querySelectorAll('.pin-digit').forEach(input => input.value = ""); }
+        
+        const inputs = document.querySelectorAll('.pin-digit');
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < 3) { inputs[index+1].focus(); }
+                const fullPin = Array.from(inputs).map(i => i.value).join('');
+                if (fullPin.length === 4) {
+                    if (fullPin === currentCode) { window.open(currentTarget, '_blank'); closePin(); }
+                    else { 
+                        document.getElementById('pin-box').classList.add('shake'); 
+                        setTimeout(() => { document.getElementById('pin-box').classList.remove('shake'); resetInputs(); inputs[0].focus(); }, 400); 
+                    }
+                }
+            });
+            input.addEventListener('keydown', (e) => { if (e.key === "Backspace" && !e.target.value && index > 0) { inputs[index-1].focus(); } });
+        });
+    </script>
+</body>
+</html>

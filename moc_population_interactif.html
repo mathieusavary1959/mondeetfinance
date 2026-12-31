@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOC – Population – Notes interactives</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Calibri', 'Arial', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #111;
+    background: #d0d0d0;
+  }
+
+  /* ── Barre supérieure ── */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: #1a1a2e;
+    color: #fff;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 200;
+    box-shadow: 0 2px 10px rgba(0,0,0,.4);
+  }
+  .topbar-title { font-size: 15px; font-weight: 700; letter-spacing: .3px; }
+  .counter { font-size: 13px; color: #aac4ff; margin-left: 12px; font-weight: 400; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+    background: #4a90d9; color: #fff; border: none;
+    padding: 7px 16px; border-radius: 5px;
+    cursor: pointer; font-size: 13px; font-weight: 600;
+    transition: background .15s;
+  }
+  .btn:hover { background: #2f72b8; }
+  .btn.danger { background: #b03030; }
+  .btn.danger:hover { background: #8c2020; }
+
+  /* ── Page blanche ── */
+  .page {
+    max-width: 860px;
+    margin: 72px auto 50px;
+    background: #fff;
+    padding: 50px 64px 60px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.18);
+  }
+
+  /* ── Titres ── */
+  h1.chapter {
+    font-size: 21px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    margin: 44px 0 6px;
+    border-bottom: 2px solid #111;
+    padding-bottom: 4px;
+  }
+  h1.chapter:first-of-type { margin-top: 0; }
+
+  h2.section {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+    margin: 26px 0 7px;
+  }
+
+  h3.subsection {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 14px 0 6px;
+  }
+
+  p {
+    text-align: justify;
+    margin-bottom: 9px;
+  }
+
+  ul.clist {
+    margin: 4px 0 10px 28px;
+  }
+  ul.clist li { margin-bottom: 2px; }
+
+  /* ── Séparateur de chapitre ── */
+  hr.div {
+    border: none;
+    border-top: 2px solid #ccc;
+    margin: 44px 0;
+  }
+
+  /* ── Tableaux ── */
+  table.nt {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 14px;
+  }
+  table.nt td {
+    border: 1px solid #555;
+    padding: 6px 12px;
+    vertical-align: middle;
+    font-size: 15px;
+  }
+
+  /* Zone grise — masquée par défaut */
+  tr.gr td {
+    background: #b5b5b5;
+    color: #b5b5b5;          /* texte invisible */
+    cursor: pointer;
+    user-select: none;
+    transition: background .18s, color .18s;
+  }
+  tr.gr:hover td {
+    background: #a0a0a0;
+    color: #a0a0a0;
+  }
+  /* Zone grise révélée */
+  tr.gr.on td {
+    background: #eeeeee;
+    color: #111;
+    cursor: pointer;
+  }
+  tr.gr.on:hover td {
+    background: #e2e2e2;
+  }
+
+  /* Cellule sombre vide — jamais interactive */
+  td.vide {
+    background: #888 !important;
+    color: #888 !important;
+    cursor: default !important;
+  }
+  tr.gr.on td.vide {
+    background: #888 !important;
+    color: #888 !important;
+  }
+
+  /* ── Encadrés noirs ── */
+  .bbox {
+    background: #111;
+    color: #fff;
+    border-radius: 8px;
+    padding: 20px 32px;
+    margin: 16px 0 18px;
+    text-align: center;
+  }
+  .bbox-title {
+    font-style: italic;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .bbox-body {
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+  .bbox-foot {
+    font-style: italic;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .bbox-foot::before { content: '↪ '; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <span class="topbar-title">📚 MOC — Population — Notes interactives</span>
+    <span class="counter" id="ctr"></span>
+  </div>
+  <div class="btn-group">
+    <button class="btn" onclick="revealAll()">Tout révéler</button>
+    <button class="btn danger" onclick="hideAll()">Tout masquer</button>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!--  CHAPITRE 1                                           -->
+<!-- ══════════════════════════════════════════════════════ -->
+<h1 class="chapter">Chapitre 1 : La mobilité humaine</h1>
+<h3 class="subsection">Se déplacer pour survivre, s'adapter ou espérer</h3>
+<p>Les déplacements humains ne sont pas un phénomène récent.</p>
+<p>Depuis les débuts de l'humanité, les populations se déplacent pour répondre à des besoins essentiels, s'adapter à leur environnement ou améliorer leurs conditions de vie. La migration fait partie de l'histoire humaine bien avant l'existence des États et des frontières modernes.</p>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Nous sommes tous descendants de migrants</div>
+  <div class="bbox-body">Les chercheurs estiment que tous les humains actuels descendent d'un petit groupe qui a quitté l'Afrique il y a environ 60 000 ans.</div>
+  <div class="bbox-foot">La migration n'est pas l'exception dans l'histoire humaine. Elle est la règle.</div>
+</div>
+
+<h2 class="section">La mobilité comme stratégie de survie</h2>
+<p>À l'origine, les déplacements humains sont liés à des facteurs fondamentaux :</p>
+<table class="nt">
+  <tr class="gr"><td>• La recherche de nourriture</td><td>• La sécurité</td></tr>
+  <tr class="gr"><td>• L'accès à l'eau</td><td>• Des conditions climatiques plus favorables</td></tr>
+</table>
+<p>La mobilité permettait aux groupes humains de survivre dans des environnements changeants et souvent hostiles.</p>
+
+<h2 class="section">Migrer : un choix contraint ou volontaire</h2>
+<p>Les migrations peuvent être volontaires ou contraintes.</p>
+<p>Dans certains cas, les individus choisissent de migrer pour améliorer leur situation. Dans d'autres, ils sont forcés de quitter leur lieu de vie en raison de menaces ou de conditions insoutenables. La migration est rarement un choix simple.</p>
+
+<h2 class="section">Les causes historiques des migrations</h2>
+<p>À travers l'histoire, les migrations ont été provoquées par :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les conflits et les guerres</td><td>• Les changements environnementaux</td></tr>
+  <tr class="gr"><td>• Les famines</td><td>• Les opportunités économiques</td></tr>
+  <tr class="gr"><td>• Les persécutions</td><td class="vide"></td></tr>
+</table>
+<p>Ces causes se combinent souvent, rendant les mouvements migratoires complexes.</p>
+
+<h2 class="section">Migration et peuplement</h2>
+<p>Les migrations ont joué un rôle central dans le peuplement de la planète. Elles expliquent :</p>
+<ul class="clist">
+  <li>La présence humaine sur tous les continents</li>
+  <li>La diversité des populations</li>
+  <li>La formation de nouvelles sociétés</li>
+</ul>
+<p>Les frontières actuelles ne reflètent pas toujours ces mouvements anciens.</p>
+
+<h2 class="section">Des déplacements à différentes échelles</h2>
+<p>La mobilité humaine peut prendre plusieurs formes :</p>
+<table class="nt">
+  <tr class="gr"><td>• Déplacements locaux</td></tr>
+  <tr class="gr"><td>• Migrations régionales</td></tr>
+  <tr class="gr"><td>• Migrations internationales</td></tr>
+</table>
+
+<h2 class="section">La perception des migrations</h2>
+<h3 class="subsection">Un regard qui évolue</h3>
+<p>La manière dont les sociétés perçoivent les migrations varie selon les époques. À certains moments, les migrants sont perçus comme une richesse. À d'autres, ils sont perçus comme une menace. Ces perceptions influencent les politiques et les discours publics.</p>
+
+<h2 class="section">Migration et transformation des sociétés</h2>
+<p>Les migrations transforment :</p>
+<ul class="clist">
+  <li>Les sociétés d'origine</li>
+  <li>Les sociétés d'accueil</li>
+</ul>
+<p>Elles modifient :</p>
+<table class="nt">
+  <tr class="gr"><td>• La démographie</td><td>• L'économie</td></tr>
+  <tr class="gr"><td>• La culture</td><td>• Les relations sociales</td></tr>
+</table>
+<p>La migration est un facteur de changement, pas un simple déplacement.</p>
+
+<h2 class="section">Une réalité toujours actuelle</h2>
+<p>Aujourd'hui encore, les populations continuent de se déplacer pour :</p>
+<table class="nt">
+  <tr class="gr"><td>• Fuir des conflits</td><td>• Étudier</td></tr>
+  <tr class="gr"><td>• Chercher un emploi</td><td>• Rejoindre des proches</td></tr>
+</table>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!--  CHAPITRE 2                                           -->
+<!-- ══════════════════════════════════════════════════════ -->
+<h1 class="chapter">Chapitre 2 : Les moyens de transport et l'intensification des migrations</h1>
+<h3 class="subsection">Se déplacer plus vite, plus loin, plus souvent</h3>
+<p>La migration humaine a toujours existé, mais son ampleur et sa fréquence ont fortement augmenté au fil du temps. L'un des facteurs majeurs de cette intensification est l'évolution des moyens de transport.</p>
+<p>Se déplacer est devenu :</p>
+<table class="nt">
+  <tr class="gr"><td>• Plus rapide</td></tr>
+  <tr class="gr"><td>• Plus accessible</td></tr>
+  <tr class="gr"><td>• Plus fréquent</td></tr>
+</table>
+
+<h2 class="section">Les limites des déplacements anciens</h2>
+<p>Pendant de longues périodes de l'histoire, les migrations étaient lentes, risquées et limitées par les distances. Les déplacements se faisaient à pied, à dos d'animaux ou par navigation rudimentaire.</p>
+<p>Migrer impliquait souvent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Un long voyage</td></tr>
+  <tr class="gr"><td>• Des conditions difficiles</td></tr>
+  <tr class="gr"><td>• Un retour improbable</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Traverser l'Atlantique prenait 6 semaines</div>
+  <div class="bbox-body">Au XIX<sup>e</sup> siècle, traverser l'Atlantique pouvait prendre plus d'un mois, dans des conditions extrêmes.<br>Aujourd'hui, le même trajet se fait en quelques heures.</div>
+  <div class="bbox-foot">La décision de migrer est souvent la même. Ce sont les moyens qui ont changé.</div>
+</div>
+
+<h2 class="section">Les progrès des transports</h2>
+<h3 class="subsection">Un tournant majeur</h3>
+<p>Avec les progrès technologiques, les moyens de transport se sont améliorés. L'apparition :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des bateaux à vapeur</td></tr>
+  <tr class="gr"><td>• Du chemin de fer</td></tr>
+  <tr class="gr"><td>• Puis de l'automobile et de l'avion</td></tr>
+</table>
+<p>a permis de réduire considérablement :</p>
+<table class="nt">
+  <tr class="gr"><td>• Le temps de déplacement</td></tr>
+  <tr class="gr"><td>• Les coûts</td></tr>
+  <tr class="gr"><td>• Les risques</td></tr>
+</table>
+<p>Migrer sur de longues distances est devenu plus envisageable.</p>
+
+<h2 class="section">Le rôle du transport maritime</h2>
+<p>Le transport maritime a joué un rôle central dans les grandes migrations. Il a permis les migrations transocéaniques, le déplacement massif de populations et les liens entre continents. Les ports sont devenus des points stratégiques de départ et d'arrivée.</p>
+
+<h2 class="section">Le chemin de fer</h2>
+<h3 class="subsection">Structurer les migrations continentales</h3>
+<p>Le chemin de fer a facilité :</p>
+<ul class="clist">
+  <li>Les migrations internes</li>
+  <li>L'occupation de nouveaux territoires</li>
+  <li>Le déplacement de travailleurs</li>
+</ul>
+<p>Il a contribué à :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'urbanisation</td></tr>
+  <tr class="gr"><td>• Le développement industriel</td></tr>
+  <tr class="gr"><td>• La mobilité de la main-d'œuvre</td></tr>
+</table>
+
+<h2 class="section">L'avion et la migration contemporaine</h2>
+<p>L'aviation a profondément transformé les migrations modernes. Elle permet :</p>
+<ul class="clist">
+  <li>Des déplacements rapides sur de très longues distances</li>
+  <li>Des migrations plus temporaires</li>
+  <li>Des allers-retours plus fréquents</li>
+</ul>
+<p>La migration n'est plus toujours définitive.</p>
+
+<h2 class="section">La baisse des coûts de transport</h2>
+<p>L'amélioration des transports s'est accompagnée d'une réduction des coûts. Cette baisse a rendu la migration accessible à un plus grand nombre de personnes, même si les inégalités persistent. La capacité de migrer reste liée aux ressources économiques.</p>
+
+<h2 class="section">Des migrations plus fréquentes</h2>
+<p>Grâce aux transports modernes, certaines personnes migrent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Plusieurs fois au cours de la vie</td></tr>
+  <tr class="gr"><td>• Temporairement</td></tr>
+  <tr class="gr"><td>• De façon circulaire</td></tr>
+</table>
+<p>La migration n'est plus toujours un déplacement unique et définitif.</p>
+
+<h2 class="section">Transport et mondialisation</h2>
+<p>Les transports ont contribué à la mondialisation en :</p>
+<table class="nt">
+  <tr class="gr"><td>• Facilitant la circulation des personnes</td></tr>
+  <tr class="gr"><td>• Reliant les régions du monde</td></tr>
+  <tr class="gr"><td>• Intensifiant les échanges</td></tr>
+</table>
+<p>Les migrations s'inscrivent désormais dans des réseaux mondiaux. L'évolution des moyens de transport n'a pas créé les migrations, mais elle en a profondément modifié l'ampleur, la vitesse et la nature.</p>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!--  CHAPITRE 3                                           -->
+<!-- ══════════════════════════════════════════════════════ -->
+<h1 class="chapter">Chapitre 3 : Les grandes vagues migratoires depuis le XIX<sup>e</sup> siècle</h1>
+<h3 class="subsection">Quand les migrations deviennent massives et mondialisées</h3>
+<p>À partir du XIX<sup>e</sup> siècle, les migrations humaines prennent une ampleur nouvelle. Elles ne concernent plus seulement des groupes restreints, mais des millions de personnes se déplaçant sur de longues distances.</p>
+<p>Ces grandes vagues migratoires sont liées à des transformations profondes au niveau économique, politique, social et technologique.</p>
+
+<h2 class="section">Le XIX<sup>e</sup> siècle — Industrialisation et migrations de masse</h2>
+<p>L'industrialisation transforme les sociétés européennes. Elle entraîne :</p>
+<table class="nt">
+  <tr class="gr"><td>• Un exode rural important</td></tr>
+  <tr class="gr"><td>• Une forte croissance démographique</td></tr>
+  <tr class="gr"><td>• Des besoins accrus en main-d'œuvre</td></tr>
+</table>
+
+<h2 class="section">Les migrations transatlantiques</h2>
+<p>Au XIX<sup>e</sup> et au début du XX<sup>e</sup> siècle, des millions d'Européens migrent vers l'Amérique du Nord et du Sud. Ces migrations sont motivées par :</p>
+<table class="nt">
+  <tr class="gr"><td>• La pauvreté</td><td>• Le manque de terres</td></tr>
+  <tr class="gr"><td>• Les crises agricoles</td><td>• L'espoir d'une vie meilleure</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Les villes n'étaient pas prêtes pour leurs habitants</div>
+  <div class="bbox-body">Au début de l'industrialisation, les villes attiraient plus de monde qu'elles ne pouvaient en loger.<br>Résultat : logements surpeuplés, maladies, travail des enfants.</div>
+  <div class="bbox-foot">Migrer vers la ville ne signifiait pas automatiquement vivre mieux.</div>
+</div>
+
+<p>Les États-Unis, le Canada et certains pays d'Amérique latine deviennent des pays d'accueil majeurs.</p>
+
+<h2 class="section">Le rôle des colonies</h2>
+<p>Les empires coloniaux influencent fortement les migrations. Les colonies attirent :</p>
+<ul class="clist">
+  <li>Des colons européens</li>
+  <li>Des travailleurs</li>
+  <li>Des administrateurs</li>
+</ul>
+<p>Dans certains cas, des populations locales sont déplacées ou contraintes à migrer à l'intérieur des empires coloniaux.</p>
+
+<h2 class="section">Les migrations forcées</h2>
+<h3 class="subsection">Une réalité persistante</h3>
+<p>Toutes les migrations ne sont pas volontaires. L'histoire moderne est marquée par :</p>
+<table class="nt">
+  <tr class="gr"><td>• La traite des esclaves</td></tr>
+  <tr class="gr"><td>• Les déplacements forcés de populations</td></tr>
+  <tr class="gr"><td>• Les déportations</td></tr>
+</table>
+<p>Ces migrations contraintes ont des conséquences durables sur les sociétés concernées.</p>
+
+<h2 class="section">Les guerres mondiales</h2>
+<h3 class="subsection">Un tournant migratoire</h3>
+<p>Les deux guerres mondiales provoquent d'importants déplacements de populations. Elles entraînent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des réfugiés</td></tr>
+  <tr class="gr"><td>• Des exilés</td></tr>
+  <tr class="gr"><td>• Des migrations internes</td></tr>
+</table>
+<p>Les frontières changent, les États se redessinent, forçant des millions de personnes à quitter leur lieu de vie.</p>
+
+<h2 class="section">L'après-guerre</h2>
+<h3 class="subsection">Reconstruction et migrations de travail</h3>
+<p>Après la Seconde Guerre mondiale, de nombreux pays industrialisés font appel à des travailleurs étrangers. Ces migrations de travail répondent à des besoins économiques, à une reconstruction ou à la croissance industrielle.</p>
+
+<h2 class="section">La décolonisation</h2>
+<h3 class="subsection">Nouveaux flux migratoires</h3>
+<p>La décolonisation entraîne :</p>
+<table class="nt">
+  <tr class="gr"><td>• Le retour de colons vers la métropole</td></tr>
+  <tr class="gr"><td>• La migration d'anciens colonisés vers les pays colonisateurs</td></tr>
+</table>
+
+<h2 class="section">La fin du XX<sup>e</sup> siècle — Diversification des migrations</h2>
+<p>À la fin du XX<sup>e</sup> siècle, les migrations deviennent plus diversifiées. On observe :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des migrations économiques</td><td>• Des migrations familiales</td></tr>
+  <tr class="gr"><td>• Des migrations étudiantes</td><td>• Des migrations forcées liées aux conflits</td></tr>
+</table>
+<p>Les flux migratoires ne vont plus seulement du Nord vers le Sud ou l'inverse, mais dans toutes les directions.</p>
+
+<h2 class="section">Des migrations mondialisées</h2>
+<p>Aujourd'hui, les migrations s'inscrivent dans un contexte mondialisé. Les réseaux migratoires facilitent :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'information</td></tr>
+  <tr class="gr"><td>• Les déplacements</td></tr>
+  <tr class="gr"><td>• L'installation</td></tr>
+</table>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!--  CHAPITRE 4                                           -->
+<!-- ══════════════════════════════════════════════════════ -->
+<h1 class="chapter">Chapitre 4 : Profils des migrants et motivations migratoires</h1>
+<h3 class="subsection">Derrière les flux, des trajectoires humaines</h3>
+<p>Les migrations ne sont pas uniquement des mouvements de population abstraits. Elles sont composées d'individus et de familles qui migrent pour des raisons variées, selon leur situation, leur âge, leur contexte social et les contraintes auxquelles ils sont confrontés.</p>
+<p>Il n'existe pas un seul profil de migrant, mais une diversité de parcours.</p>
+
+<h2 class="section">Les profils des migrants — Une population hétérogène</h2>
+<p>Les migrants peuvent être :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des hommes ou des femmes</td><td>• Seuls ou en famille</td></tr>
+  <tr class="gr"><td>• Jeunes ou âgés</td><td>• Qualifiés ou peu qualifiés</td></tr>
+</table>
+<p>Le profil du migrant influence :</p>
+<table class="nt">
+  <tr class="gr"><td>• La destination choisie</td></tr>
+  <tr class="gr"><td>• La durée du séjour</td></tr>
+  <tr class="gr"><td>• Les conditions d'intégration</td></tr>
+</table>
+
+<h2 class="section">Les migrants économiques</h2>
+<p>Les migrants économiques cherchent principalement à améliorer leurs conditions de vie, à accéder à un emploi et/ou à obtenir un meilleur revenu. Ils migrent souvent vers des régions où :</p>
+<table class="nt">
+  <tr class="gr"><td>• La demande de main-d'œuvre est élevée</td></tr>
+  <tr class="gr"><td>• Les perspectives économiques sont meilleures</td></tr>
+</table>
+
+<h2 class="section">Les migrants étudiants</h2>
+<p>Les migrations étudiantes concernent des personnes qui se déplacent pour :</p>
+<table class="nt">
+  <tr class="gr"><td>• Poursuivre des études</td></tr>
+  <tr class="gr"><td>• Acquérir une formation spécialisée</td></tr>
+  <tr class="gr"><td>• Améliorer leurs perspectives professionnelles</td></tr>
+</table>
+
+<h2 class="section">Les migrations familiales</h2>
+<p>Les migrations familiales visent à :</p>
+<table class="nt">
+  <tr class="gr"><td>• Rejoindre un membre de la famille</td></tr>
+  <tr class="gr"><td>• Maintenir l'unité familiale</td></tr>
+</table>
+<p>Elles jouent un rôle important dans la stabilisation des migrants déjà installés. Ces migrations sont souvent encadrées par des politiques migratoires précises.</p>
+
+<h2 class="section">Les migrants forcés — Quitter sans choisir</h2>
+<p>Certains migrants n'ont pas réellement le choix de partir. Les migrations forcées sont liées à :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des conflits armés</td><td>• Des catastrophes naturelles</td></tr>
+  <tr class="gr"><td>• Des persécutions</td><td>• Des violations des droits humains</td></tr>
+</table>
+
+<h2 class="section">Les motivations économiques — Un moteur central</h2>
+<p>Les écarts de richesse entre les régions du monde sont un facteur majeur de migration. Les motivations économiques incluent :</p>
+<ul class="clist">
+  <li>Le chômage</li>
+  <li>Les bas salaires</li>
+  <li>L'absence de perspectives</li>
+</ul>
+
+<h2 class="section">Les motivations politiques</h2>
+<p>Les motivations politiques concernent les personnes qui fuient :</p>
+<ul class="clist">
+  <li>Des régimes autoritaires</li>
+  <li>Des persécutions</li>
+  <li>L'instabilité politique</li>
+</ul>
+
+<h2 class="section">Les motivations sociales et culturelles</h2>
+<p>Certaines migrations sont influencées par :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'accès à l'éducation</td><td>• Les libertés individuelles</td></tr>
+  <tr class="gr"><td>• Les soins de santé</td><td>• Les droits sociaux</td></tr>
+</table>
+
+<h2 class="section">Les motivations environnementales — Un phénomène en croissance</h2>
+<p>Les changements environnementaux peuvent pousser des populations à migrer. Ils incluent :</p>
+<ul class="clist">
+  <li>La désertification</li>
+  <li>La montée des eaux</li>
+  <li>Les catastrophes naturelles</li>
+</ul>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!--  CHAPITRE 5                                           -->
+<!-- ══════════════════════════════════════════════════════ -->
+<h1 class="chapter">Chapitre 5 : Origines et destinations</h1>
+<h3 class="subsection">Des mouvements inégaux dans un monde inégal</h3>
+<p>Les migrations ne se répartissent pas de façon uniforme à l'échelle mondiale. Les populations ne migrent pas toutes dans les mêmes directions, ni pour les mêmes raisons.</p>
+<p>Les flux migratoires révèlent des déséquilibres économiques, politiques et sociaux entre les régions du monde.</p>
+
+<h2 class="section">Les régions de départ — Des contextes marqués par des contraintes</h2>
+<p>Certaines régions du monde sont davantage des zones de départ. Elles sont souvent caractérisées par :</p>
+<table class="nt">
+  <tr class="gr"><td>• Un faible niveau de développement économique</td><td>• Des conflits armés</td></tr>
+  <tr class="gr"><td>• Un chômage élevé</td><td>• Des pressions environnementales</td></tr>
+  <tr class="gr"><td>• Une instabilité politique</td><td class="vide"></td></tr>
+</table>
+
+<h2 class="section">Les régions d'accueil — Des pôles d'attraction</h2>
+<p>D'autres régions attirent davantage de migrants. Elles offrent généralement :</p>
+<table class="nt">
+  <tr class="gr"><td>• Plus d'emplois</td><td>• Une stabilité politique</td></tr>
+  <tr class="gr"><td>• Des salaires plus élevés</td><td>• Des services publics développés</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — La majorité des migrants ne vont pas vers les pays riches</div>
+  <div class="bbox-body">Contrairement à une idée répandue, la majorité des migrations se font entre pays voisins, souvent à l'intérieur du Sud.</div>
+  <div class="bbox-foot">Les migrations mondiales sont moins « Nord-centrées » qu'on le croit.</div>
+</div>
+
+<h2 class="section">Des flux principalement du Sud vers le Nord</h2>
+<p>À l'échelle mondiale, une grande partie des migrations se fait des pays moins développés vers les pays plus développés. Ces flux traduisent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les écarts de richesse</td></tr>
+  <tr class="gr"><td>• Les inégalités d'accès aux ressources</td></tr>
+  <tr class="gr"><td>• Les différences de conditions de vie</td></tr>
+</table>
+<p>Cependant, cette tendance ne résume pas l'ensemble des migrations.</p>
+
+<h2 class="section">Les migrations Sud–Sud — Une réalité souvent méconnue</h2>
+<p>Une proportion importante des migrations se fait entre pays du Sud. Ces migrations sont motivées par :</p>
+<table class="nt">
+  <tr class="gr"><td>• La proximité géographique</td><td>• Des conflits régionaux</td></tr>
+  <tr class="gr"><td>• Des coûts de déplacement plus faibles</td><td>• Des opportunités économiques locales</td></tr>
+</table>
+
+<h2 class="section">Les migrations Nord–Nord</h2>
+<p>Les migrations entre pays développés existent également. Elles concernent souvent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des travailleurs qualifiés</td></tr>
+  <tr class="gr"><td>• Des étudiants</td></tr>
+  <tr class="gr"><td>• Des retraités</td></tr>
+</table>
+
+<h2 class="section">Les réseaux migratoires — Un facteur déterminant</h2>
+<p>Les migrants s'installent fréquemment là où :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des proches sont déjà établis</td></tr>
+  <tr class="gr"><td>• Une communauté existe</td></tr>
+</table>
+<p>Ces réseaux facilitent l'information, l'hébergement et l'accès à l'emploi. Ils contribuent à la concentration des migrants dans certaines régions.</p>
+
+<h2 class="section">Les conséquences pour les pays d'origine</h2>
+<p>Les départs massifs peuvent entraîner :</p>
+<table class="nt">
+  <tr class="gr"><td>• Une diminution de la population active</td></tr>
+  <tr class="gr"><td>• Une perte de compétences</td></tr>
+  <tr class="gr"><td>• Une dépendance aux envois de fonds</td></tr>
+</table>
+
+<h2 class="section">Les conséquences pour les pays d'accueil</h2>
+<p>Les pays d'accueil voient leur population :</p>
+<table class="nt">
+  <tr class="gr"><td>• Se diversifier</td></tr>
+  <tr class="gr"><td>• Augmenter</td></tr>
+</table>
+<p>Les migrations peuvent répondre à des besoins de main-d'œuvre, stimuler l'économie et/ou poser des défis d'intégration.</p>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!--  CHAPITRE 6                                           -->
+<!-- ══════════════════════════════════════════════════════ -->
+<h1 class="chapter">Chapitre 6 : Les migrations temporaires</h1>
+<h3 class="subsection">Partir sans toujours s'installer</h3>
+<p>Toutes les migrations ne sont pas définitives.</p>
+<p>De plus en plus, les migrations prennent une forme temporaire, limitée dans le temps, même si elles peuvent parfois se prolonger ou se répéter. Ces migrations répondent à des besoins précis et s'inscrivent dans des parcours plus flexibles.</p>
+
+<h2 class="section">La migration temporaire — Une mobilité encadrée</h2>
+<p>Une migration temporaire correspond à un déplacement effectué pour une durée déterminée. Elle peut être liée :</p>
+<table class="nt">
+  <tr class="gr"><td>• À un emploi</td><td>• À un projet précis</td></tr>
+  <tr class="gr"><td>• À des études</td><td>• À une situation particulière</td></tr>
+</table>
+
+<h2 class="section">Les migrations de travail temporaires</h2>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Certains migrants vivent entre deux pays toute leur vie</div>
+  <div class="bbox-body">Des travailleurs saisonniers passent des décennies à alterner entre deux pays sans jamais s'installer définitivement.</div>
+  <div class="bbox-foot">La migration n'est pas toujours un départ final. Parfois, c'est un va-et-vient permanent.</div>
+</div>
+
+<p>Les migrations de travail temporaires sont très répandues. Elles concernent souvent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des travailleurs saisonniers</td></tr>
+  <tr class="gr"><td>• Des travailleurs temporaires</td></tr>
+  <tr class="gr"><td>• Des contrats à durée limitée</td></tr>
+</table>
+
+<h2 class="section">Le travail saisonnier — Une migration cyclique</h2>
+<p>Le travail saisonnier est lié aux cycles économiques ou agricoles. Il implique un déplacement à une période précise de l'année et un retour au pays d'origine après la saison. Ce type de migration est fréquent dans :</p>
+<table class="nt">
+  <tr class="gr"><td>• Agriculture</td><td>• Tourisme</td><td>• Certains services</td></tr>
+</table>
+
+<h2 class="section">Les migrations étudiantes — Une mobilité encadrée par la formation</h2>
+<p>Les migrations étudiantes sont généralement temporaires. Elles permettent :</p>
+<table class="nt">
+  <tr class="gr"><td>• D'accéder à une formation</td></tr>
+  <tr class="gr"><td>• D'acquérir des compétences</td></tr>
+  <tr class="gr"><td>• D'améliorer les perspectives professionnelles</td></tr>
+</table>
+
+<h2 class="section">Les migrations circulaires — Allers-retours répétés</h2>
+<p>La migration circulaire implique plusieurs déplacements entre le pays d'origine et le pays d'accueil. Les migrants conservent souvent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des liens familiaux</td></tr>
+  <tr class="gr"><td>• Des attaches économiques</td></tr>
+  <tr class="gr"><td>• Une double présence</td></tr>
+</table>
+
+<h2 class="section">Les avantages des migrations temporaires</h2>
+<p>Les migrations temporaires peuvent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Offrir des revenus supplémentaires</td></tr>
+  <tr class="gr"><td>• Limiter la rupture avec le pays d'origine</td></tr>
+  <tr class="gr"><td>• Répondre à des besoins économiques précis</td></tr>
+</table>
+
+<h2 class="section">Migration temporaire ou permanente — Une frontière parfois floue</h2>
+<p>Dans la réalité, la distinction entre migration temporaire et permanente n'est pas toujours claire. Une migration temporaire peut :</p>
+<table class="nt">
+  <tr class="gr"><td>• Se prolonger</td></tr>
+  <tr class="gr"><td>• Se transformer</td></tr>
+  <tr class="gr"><td>• Devenir définitive</td></tr>
+</table>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!--  CHAPITRE 7                                           -->
+<!-- ══════════════════════════════════════════════════════ -->
+<h1 class="chapter">Chapitre 7 : Migration et démographie</h1>
+<h3 class="subsection">Quand les migrations transforment les populations</h3>
+<p>Les migrations ne modifient pas seulement le lieu de résidence des individus. Elles ont des effets directs sur :</p>
+<table class="nt">
+  <tr class="gr"><td>• La taille des populations</td><td>• Leur répartition</td></tr>
+  <tr class="gr"><td>• Leur structure</td><td>• Leur évolution à long terme</td></tr>
+</table>
+
+<h2 class="section">Migration et croissance démographique</h2>
+<p>Les migrations influencent directement la croissance de la population. Dans les pays d'accueil, elles peuvent :</p>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Sans immigration, certains pays rétréciraient</div>
+  <div class="bbox-body">Dans plusieurs pays développés, la population diminuerait sans l'arrivée de migrants.</div>
+  <div class="bbox-foot">La migration est parfois ce qui empêche une société de vieillir trop vite.</div>
+</div>
+
+<table class="nt">
+  <tr class="gr"><td>• Augmenter la population totale</td></tr>
+  <tr class="gr"><td>• Compenser une faible natalité</td></tr>
+</table>
+<p>Dans les pays de départ, elles peuvent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Ralentir la croissance</td></tr>
+  <tr class="gr"><td>• Entraîner une diminution de la population</td></tr>
+</table>
+
+<h2 class="section">Migration et vieillissement des populations</h2>
+<p>Dans plusieurs régions du monde, la population vieillit. Les migrations peuvent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Ralentir ce vieillissement</td></tr>
+  <tr class="gr"><td>• Soutenir les systèmes de retraite</td></tr>
+  <tr class="gr"><td>• Répondre aux besoins de main-d'œuvre</td></tr>
+</table>
+
+<h2 class="section">Migration et urbanisation</h2>
+<p>Les migrations contribuent fortement à l'urbanisation. Les migrants s'installent souvent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Dans les grandes villes</td></tr>
+  <tr class="gr"><td>• Dans les régions économiquement dynamiques</td></tr>
+</table>
+<p>Cela entraîne :</p>
+<ul class="clist">
+  <li>Une croissance rapide des villes</li>
+  <li>Une pression sur les logements et les services</li>
+  <li>Des transformations des paysages urbains</li>
+</ul>
+
+<h2 class="section">Migration et politiques publiques</h2>
+<p>Les États doivent tenir compte des effets démographiques des migrations. Les politiques publiques touchent :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'éducation</td><td>• Le logement</td></tr>
+  <tr class="gr"><td>• La santé</td><td>• L'emploi</td></tr>
+</table>
+
+<h2 class="section">Migration : un facteur parmi d'autres</h2>
+<p>La migration n'agit jamais seule. Elle interagit avec :</p>
+<table class="nt">
+  <tr class="gr"><td>• La natalité</td><td>• Les conditions économiques</td></tr>
+  <tr class="gr"><td>• La mortalité</td><td>• Les choix politiques</td></tr>
+</table>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!--  CHAPITRE 8                                           -->
+<!-- ══════════════════════════════════════════════════════ -->
+<h1 class="chapter">Chapitre 8 : Réfugiés, migrations contraintes et droit international</h1>
+<h3 class="subsection">Migrer pour se protéger</h3>
+<p>Toutes les migrations ne relèvent pas d'un choix libre. Certaines personnes sont contraintes de quitter leur lieu de vie pour échapper à des situations qui menacent directement leur sécurité, leur liberté ou leur survie.</p>
+<p>Ces migrations contraintes soulèvent des enjeux humanitaires, juridiques et politiques majeurs.</p>
+
+<h2 class="section">Les migrations contraintes — Quitter sans alternative</h2>
+<p>Une migration contrainte se produit lorsqu'une personne n'a plus de conditions de vie acceptables dans son milieu d'origine. Ces situations peuvent être causées par :</p>
+<ul class="clist">
+  <li>Des conflits armés</li>
+  <li>Des persécutions</li>
+  <li>Des violences généralisées</li>
+  <li>Des catastrophes environnementales</li>
+</ul>
+<p>Dans ces contextes, migrer devient une nécessité plutôt qu'un projet.</p>
+
+<h2 class="section">Le statut de réfugié — Une protection juridique</h2>
+<p>Un réfugié est une personne qui a quitté son pays parce qu'elle craint avec raison d'y être persécutée. Les persécutions peuvent être liées :</p>
+<table class="nt">
+  <tr class="gr"><td>• Aux opinions politiques</td><td>• À l'origine ethnique</td></tr>
+  <tr class="gr"><td>• À la religion</td><td>• À l'appartenance à un groupe social</td></tr>
+</table>
+<p>Le statut de réfugié donne droit à une protection internationale.</p>
+
+<h2 class="section">Le droit international — Un cadre commun</h2>
+<p>Le droit international encadre la protection des réfugiés. Il vise à :</p>
+<ul class="clist">
+  <li>Reconnaître leur situation</li>
+  <li>Assurer leur sécurité</li>
+  <li>Garantir certains droits fondamentaux</li>
+</ul>
+
+<h2 class="section">Le principe de non-refoulement — Une règle fondamentale</h2>
+<p>Le principe de non-refoulement interdit de renvoyer une personne vers un pays où sa vie ou sa liberté serait menacée. Ce principe est central dans la protection des réfugiés. Il limite la capacité des États à refuser l'accueil lorsqu'un risque réel est démontré.</p>
+
+<h2 class="section">Les demandeurs d'asile — En attente de reconnaissance</h2>
+<p>Les demandeurs d'asile sont des personnes qui :</p>
+<table class="nt">
+  <tr class="gr"><td>• Ont quitté leur pays</td></tr>
+  <tr class="gr"><td>• Demandent la reconnaissance du statut de réfugié</td></tr>
+</table>
+<p>Ils se trouvent souvent dans une situation précaire, en attente d'une décision officielle. Leur statut est temporaire et incertain.</p>
+
+<h2 class="section">Les causes des migrations forcées — Des facteurs multiples</h2>
+<p>Les migrations forcées sont liées à :</p>
+<table class="nt">
+  <tr class="gr"><td>• La guerre</td><td>• Les violations des droits humains</td></tr>
+  <tr class="gr"><td>• L'instabilité politique</td><td>• Les crises environnementales</td></tr>
+</table>
+
+<h2 class="section">Les défis pour les pays d'accueil</h2>
+<p>L'accueil des réfugiés pose plusieurs défis : capacité d'accueil, accès au logement, intégration sociale, acceptation par la population. Les États doivent concilier obligations humanitaires et réalités politiques.</p>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Un réfugié n'est pas reconnu tout de suite</div>
+  <div class="bbox-body">Une personne qui fuit un conflit n'est pas automatiquement reconnue comme réfugiée. Elle doit d'abord faire une demande et attendre une décision.</div>
+  <div class="bbox-foot">Entre fuir un danger et être protégé, il peut y avoir des mois… ou des années.</div>
+</div>
+
+<h2 class="section">Les débats autour de l'accueil</h2>
+<p>Les migrations contraintes suscitent des débats :</p>
+<table class="nt">
+  <tr class="gr"><td>• Sur la sécurité</td></tr>
+  <tr class="gr"><td>• Sur les ressources disponibles</td></tr>
+  <tr class="gr"><td>• Sur l'identité nationale</td></tr>
+</table>
+
+<h2 class="section">Une responsabilité partagée — Un enjeu mondial</h2>
+<p>Les migrations contraintes sont un phénomène mondial. Aucun État ne peut y faire face seul. La coopération internationale est essentielle pour :</p>
+<ul class="clist">
+  <li>Répartir l'accueil</li>
+  <li>Soutenir les régions les plus touchées</li>
+  <li>Répondre aux causes profondes des déplacements</li>
+</ul>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!--  CHAPITRE 9                                           -->
+<!-- ══════════════════════════════════════════════════════ -->
+<h1 class="chapter">Chapitre 9 : Mondialisation et exode des cerveaux</h1>
+<h3 class="subsection">Quand la migration devient une ressource… ou une perte</h3>
+<p>Les migrations contemporaines s'inscrivent dans un contexte de mondialisation. La circulation accrue des personnes accompagne :</p>
+<table class="nt">
+  <tr class="gr"><td>• La circulation des biens</td><td>• Des informations</td></tr>
+  <tr class="gr"><td>• Des capitaux</td><td>• Des compétences</td></tr>
+</table>
+<p>Dans ce contexte, la migration n'est pas seulement un phénomène démographique. Elle devient un enjeu économique majeur.</p>
+
+<h2 class="section">La mondialisation — Un monde interconnecté</h2>
+<p>La mondialisation désigne l'intensification des échanges à l'échelle mondiale. Elle facilite :</p>
+<ul class="clist">
+  <li>La mobilité des travailleurs</li>
+  <li>Les migrations professionnelles</li>
+  <li>Les parcours internationaux</li>
+</ul>
+
+<h2 class="section">La mobilité des compétences</h2>
+<p>La mondialisation favorise la migration de personnes qualifiées. Ces migrants possèdent souvent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Une formation spécialisée</td></tr>
+  <tr class="gr"><td>• Des compétences recherchées</td></tr>
+  <tr class="gr"><td>• Une capacité d'adaptation</td></tr>
+</table>
+
+<h2 class="section">L'exode des cerveaux — Une perte pour certains pays</h2>
+<p>L'exode des cerveaux désigne le départ de travailleurs qualifiés d'un pays vers un autre. Ce phénomène touche particulièrement les pays en développement. Le départ de ces personnes peut entraîner :</p>
+<table class="nt">
+  <tr class="gr"><td>• Une pénurie de compétences</td></tr>
+  <tr class="gr"><td>• Un ralentissement du développement</td></tr>
+  <tr class="gr"><td>• Une fragilisation de certains secteurs clés</td></tr>
+</table>
+
+<h2 class="section">Les causes de l'exode des cerveaux</h2>
+<p>Plusieurs facteurs expliquent ce phénomène :</p>
+<table class="nt">
+  <tr class="gr"><td>• Salaires plus élevés ailleurs</td><td>• Stabilité politique</td></tr>
+  <tr class="gr"><td>• Meilleures conditions de travail</td><td class="vide"></td></tr>
+</table>
+
+<h2 class="section">Les bénéfices pour les pays d'accueil</h2>
+<p>Les pays d'accueil bénéficient de compétences déjà formées, de gains de productivité et d'innovation accrue. L'arrivée de travailleurs qualifiés peut :</p>
+<table class="nt">
+  <tr class="gr"><td>• Stimuler l'économie</td></tr>
+  <tr class="gr"><td>• Combler des pénuries de main-d'œuvre</td></tr>
+  <tr class="gr"><td>• Renforcer certains secteurs stratégiques</td></tr>
+</table>
+
+<h2 class="section">Les envois de fonds — Un lien économique important</h2>
+<p>Les migrants envoient souvent une partie de leurs revenus vers leur pays d'origine. Ces envois de fonds :</p>
+<ul class="clist">
+  <li>Soutiennent les familles</li>
+  <li>Contribuent à l'économie locale</li>
+  <li>Peuvent représenter une part importante du revenu national</li>
+</ul>
+
+<h2 class="section">La concurrence internationale pour les talents</h2>
+<p>Les États se livrent une concurrence pour attirer les travailleurs qualifiés. Cette compétition se manifeste par :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des politiques d'immigration ciblées</td></tr>
+  <tr class="gr"><td>• Des programmes de recrutement</td></tr>
+  <tr class="gr"><td>• Des conditions avantageuses</td></tr>
+</table>
+
+<h2 class="section">Migration et dépendance économique</h2>
+<p>Certains pays deviennent dépendants des envois de fonds et de la migration comme source de revenus. Cette dépendance peut rendre l'économie vulnérable aux crises mondiales.</p>
+
+<hr class="div">
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!--  CHAPITRE 10                                          -->
+<!-- ══════════════════════════════════════════════════════ -->
+<h1 class="chapter">Chapitre 10 : Frontières, migrations irrégulières et modèles</h1>
+<h3 class="subsection">Contrôler, accueillir, intégrer : des choix politiques</h3>
+<p>Les migrations contemporaines se déroulent dans un monde découpé par des frontières. Ces frontières ne sont pas seulement géographiques — elles sont aussi juridiques, politiques et symboliques.</p>
+<p>La manière dont les États gèrent ces frontières influence directement les parcours migratoires et les conditions d'accueil des migrants.</p>
+
+<h2 class="section">Les frontières — Des lignes de séparation</h2>
+<p>Les frontières délimitent le territoire d'un État. Elles servent à :</p>
+<table class="nt">
+  <tr class="gr"><td>• Contrôler l'entrée et la sortie des personnes</td></tr>
+  <tr class="gr"><td>• Affirmer la souveraineté</td></tr>
+  <tr class="gr"><td>• Appliquer des lois et des politiques</td></tr>
+</table>
+
+<h2 class="section">Le contrôle des flux migratoires</h2>
+<p>Les États cherchent à encadrer les migrations en fonction de leurs besoins économiques, de leur capacité d'accueil et de leurs priorités politiques. Ce contrôle se manifeste par :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des visas</td><td>• Des quotas</td></tr>
+  <tr class="gr"><td>• Des permis</td><td>• Des conditions d'admission</td></tr>
+</table>
+
+<h2 class="section">Les migrations irrégulières — Hors des cadres légaux</h2>
+<p>Une migration est dite irrégulière lorsqu'elle ne respecte pas les règles d'entrée ou de séjour d'un État. Cela peut concerner :</p>
+<table class="nt">
+  <tr class="gr"><td>• Une entrée sans autorisation</td></tr>
+  <tr class="gr"><td>• Un dépassement de visa</td></tr>
+  <tr class="gr"><td>• Un refus de statut</td></tr>
+</table>
+
+<h2 class="section">Les risques liés à la migration irrégulière</h2>
+<p>Les migrants en situation irrégulière sont particulièrement vulnérables. Ils peuvent faire face à :</p>
+<ul class="clist">
+  <li>L'exploitation</li>
+  <li>L'insécurité</li>
+  <li>La peur de l'expulsion</li>
+  <li>Un accès limité aux services</li>
+</ul>
+
+<h2 class="section">Les modèles d'accueil</h2>
+
+<h3 class="subsection">Le modèle du <em>melting-pot</em> (États-Unis) — Fusion des cultures</h3>
+<p>Dans le modèle du melting-pot, les différentes cultures se mélangent, se transforment et donnent naissance à une culture commune. L'objectif est la création d'une société :</p>
+<table class="nt">
+  <tr class="gr"><td>• Relativement homogène</td></tr>
+  <tr class="gr"><td>• Issue de la fusion des apports culturels étrangers</td></tr>
+</table>
+
+<h3 class="subsection">Le modèle de la ségrégation (certains pays du Golfe Persique) — Coexistence séparée</h3>
+<p>Dans un modèle de ségrégation, les groupes culturels restent séparés, les contacts sont limités et la séparation peut être volontaire ou imposée. Ce modèle entraîne souvent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des inégalités</td></tr>
+  <tr class="gr"><td>• Une marginalisation de certains groupes</td></tr>
+</table>
+
+<h3 class="subsection">Le modèle de l'interculturalisme (Québec) — Diversité dans un cadre commun</h3>
+<p>L'interculturalisme reconnaît la diversité culturelle et l'importance des échanges entre cultures. Il repose sur :</p>
+<table class="nt">
+  <tr class="gr"><td>• Un cadre culturel commun</td></tr>
+  <tr class="gr"><td>• Une langue publique parlée</td></tr>
+  <tr class="gr"><td>• Le dialogue entre les groupes</td></tr>
+</table>
+
+<h3 class="subsection">Le modèle du multiculturalisme (Canada) — Égalité des cultures</h3>
+<p>Le multiculturalisme affirme que toutes les cultures sont égales, aucune n'est hiérarchisée, et la diversité est une richesse collective. Les cultures cohabitent sans obligation d'adoption d'une culture dominante.</p>
+
+<h3 class="subsection">Le modèle de l'assimilation (France) — Adoption de la culture dominante</h3>
+<p>Dans le modèle d'assimilation, le migrant doit adopter la culture locale et les différences culturelles sont reléguées à la sphère privée. L'objectif est :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'unité culturelle</td></tr>
+  <tr class="gr"><td>• La cohésion nationale</td></tr>
+</table>
+
+<h2 class="section">La notion de diaspora (juive / arménienne) — Une communauté dispersée</h2>
+<p>Une diaspora désigne une communauté issue d'un même groupe culturel, ethnique ou religieux, dispersée dans plusieurs régions du monde et conservant des liens identitaires, culturels ou symboliques. Les diasporas jouent un rôle important dans :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les échanges culturels</td></tr>
+  <tr class="gr"><td>• Les réseaux économiques</td></tr>
+  <tr class="gr"><td>• Les relations transnationales</td></tr>
+</table>
+
+<h2 class="section">Des débats permanents</h2>
+<p>Les migrations suscitent des débats récurrents :</p>
+<table class="nt">
+  <tr class="gr"><td>• Sur la sécurité</td><td>• Sur les ressources</td></tr>
+  <tr class="gr"><td>• Sur l'identité</td><td>• Sur la solidarité</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Aucun modèle n'est neutre</div>
+  <div class="bbox-body">Chaque modèle d'intégration reflète des choix de société : identité, valeurs, rapport à la diversité.</div>
+  <div class="bbox-foot">Parler d'intégration, c'est toujours parler de politique, même quand on dit le contraire.</div>
+</div>
+
+</div><!-- /page -->
+
+<script>
+  const rows = () => document.querySelectorAll('tr.gr');
+
+  // Clic sur une ligne = toggle
+  document.querySelectorAll('tr.gr').forEach(row => {
+    row.addEventListener('click', () => {
+      row.classList.toggle('on');
+      updateCounter();
+    });
+  });
+
+  function revealAll() {
+    rows().forEach(r => r.classList.add('on'));
+    updateCounter();
+  }
+
+  function hideAll() {
+    rows().forEach(r => r.classList.remove('on'));
+    updateCounter();
+  }
+
+  function updateCounter() {
+    const total = rows().length;
+    const shown = document.querySelectorAll('tr.gr.on').length;
+    document.getElementById('ctr').textContent = `(${shown} / ${total} révélées)`;
+  }
+
+  updateCounter();
+</script>
+</body>
+</html>

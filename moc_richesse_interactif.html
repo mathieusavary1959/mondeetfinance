@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>MOC – Richesse – Notes interactives</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 16px; line-height: 1.6; color: #111; background: #d0d0d0; }
+  .topbar { position: fixed; top: 0; left: 0; right: 0; background: #1a1a2e; color: #fff; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; z-index: 200; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+  .topbar-title { font-size: 15px; font-weight: 700; }
+  .counter { font-size: 13px; color: #aac4ff; margin-left: 12px; font-weight: 400; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn { background: #4a90d9; color: #fff; border: none; padding: 7px 16px; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: 600; transition: background .15s; }
+  .btn:hover { background: #2f72b8; }
+  .btn.danger { background: #b03030; }
+  .btn.danger:hover { background: #8c2020; }
+  .page { max-width: 860px; margin: 72px auto 50px; background: #fff; padding: 50px 64px 60px; box-shadow: 0 4px 24px rgba(0,0,0,.18); }
+  h1.chapter { font-size: 21px; font-weight: 900; text-transform: uppercase; letter-spacing: .4px; margin: 44px 0 6px; border-bottom: 2px solid #111; padding-bottom: 4px; }
+  h1.chapter:first-of-type { margin-top: 0; }
+  h2.section { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .3px; margin: 26px 0 7px; }
+  h3.subsection { font-size: 15px; font-weight: 700; margin: 14px 0 6px; }
+  p { text-align: justify; margin-bottom: 9px; }
+  ul.clist { margin: 4px 0 10px 28px; }
+  ul.clist li { margin-bottom: 2px; }
+  hr.div { border: none; border-top: 2px solid #ccc; margin: 44px 0; }
+  table.nt { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  table.nt td { border: 1px solid #555; padding: 6px 12px; vertical-align: middle; font-size: 15px; }
+  tr.gr td { background: #b5b5b5; color: #b5b5b5; cursor: pointer; user-select: none; transition: background .18s, color .18s; }
+  tr.gr:hover td { background: #a0a0a0; color: #a0a0a0; }
+  tr.gr.on td { background: #eeeeee; color: #111; cursor: pointer; }
+  tr.gr.on:hover td { background: #e2e2e2; }
+  td.vide { background: #888 !important; color: #888 !important; cursor: default !important; }
+  tr.gr.on td.vide { background: #888 !important; color: #888 !important; }
+  .bbox { background: #111; color: #fff; border-radius: 8px; padding: 20px 32px; margin: 16px 0 18px; text-align: center; }
+  .bbox-title { font-style: italic; font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+  .bbox-body { font-style: italic; font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+  .bbox-foot { font-style: italic; font-weight: 600; font-size: 14px; }
+  .bbox-foot::before { content: '↪ '; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><span class="topbar-title">📚 MOC — Richesse — Notes interactives</span><span class="counter" id="ctr"></span></div>
+  <div class="btn-group">
+    <button class="btn" onclick="revealAll()">Tout révéler</button>
+    <button class="btn danger" onclick="hideAll()">Tout masquer</button>
+  </div>
+</div>
+<div class="page">
+
+<h1 class="chapter">Chapitre 1 : La richesse et sa répartition dans le monde</h1>
+<h3 class="subsection">Constat de départ du monde contemporain</h3>
+<p>La richesse mondiale est répartie de façon très inégale entre les pays et les régions du monde.</p>
+<p>Aujourd'hui, une partie relativement restreinte de la planète concentre la majorité des richesses produites, tandis qu'un grand nombre de pays, surtout dans l'hémisphère Sud, peinent encore à répondre aux besoins fondamentaux de leur population.</p>
+<p>Cette situation ne s'explique pas par un seul facteur, mais par un ensemble de causes historiques, économiques et politiques qui se sont accumulées dans le temps. La répartition de la richesse est donc un point de départ essentiel pour comprendre les déséquilibres du monde contemporain.</p>
+
+<h2 class="section">Qu'est-ce que la richesse ?</h2>
+<p>La richesse d'un pays correspond à sa capacité à produire des biens et des services. Cette production permet de générer des revenus, de financer l'État et d'offrir des services à la population. Toutefois, la richesse ne se limite pas à l'argent ou au revenu moyen. Elle se manifeste aussi par l'accès :</p>
+<table class="nt">
+  <tr class="gr"><td>• À l'éducation</td><td>• Aux soins de santé</td></tr>
+  <tr class="gr"><td>• Aux infrastructures</td><td>• À l'eau potable</td></tr>
+  <tr class="gr"><td>• À des conditions de vie décentes</td><td class="vide"></td></tr>
+</table>
+<p>Ainsi, deux pays peuvent produire une richesse comparable, mais offrir des réalités sociales très différentes selon la manière dont cette richesse est utilisée et répartie.</p>
+
+<h2 class="section">Une richesse mondiale en croissance… mais mal répartie</h2>
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Le monde n'a jamais été aussi riche… et aussi inégal</div>
+  <div class="bbox-body">Aujourd'hui, la planète produit assez de richesses pour nourrir, loger et soigner toute la population mondiale.<br>Pourtant, pendant que certains pays débattent de surconsommation, d'autres n'arrivent pas à assurer l'accès à l'eau potable.</div>
+  <div class="bbox-foot">Le problème n'est pas l'absence de richesse, mais la manière dont elle est répartie.</div>
+</div>
+
+<h2 class="section">Des écarts visibles entre les régions du monde</h2>
+<p>Les inégalités de richesse sont particulièrement visibles lorsqu'on compare les régions du monde. Dans les pays les plus riches, la population bénéficie généralement :</p>
+<table class="nt">
+  <tr class="gr"><td>• D'un accès généralisé à l'éducation</td><td>• De systèmes de santé développés</td></tr>
+  <tr class="gr"><td>• D'infrastructures modernes</td><td>• D'une plus grande sécurité économique</td></tr>
+</table>
+<p>À l'inverse, dans plusieurs pays plus pauvres, une partie importante de la population vit avec un revenu très faible, dans des conditions précaires, malgré la présence de ressources naturelles parfois abondantes.</p>
+
+<h2 class="section">Des inégalités aussi à l'intérieur des pays</h2>
+<p>Les inégalités de richesse ne concernent pas seulement les relations entre les États. À l'intérieur même des pays, la richesse est souvent très mal répartie. On observe des écarts importants entre :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les régions</td></tr>
+  <tr class="gr"><td>• Les classes sociales</td></tr>
+  <tr class="gr"><td>• Les groupes sociaux</td></tr>
+</table>
+
+<h2 class="section">La concentration de la richesse — Un phénomène mesurable</h2>
+<p>La concentration de la richesse correspond à l'accumulation des revenus et des biens chez un nombre restreint d'individus ou de groupes. Ce phénomène s'est accentué dans plusieurs pays au cours des dernières décennies, notamment avec la mondialisation économique et certaines politiques fiscales. Lorsque la richesse se concentre, la mobilité sociale devient plus difficile et les inégalités tendent à se reproduire d'une génération à l'autre.</p>
+
+<h2 class="section">Richesse, croissance et développement</h2>
+<p>Il est important de distinguer la croissance économique du développement. La croissance correspond à l'augmentation de la production, mesurée par des indicateurs comme le PIB. Le développement, quant à lui, implique une amélioration durable des conditions de vie, une réduction des inégalités et un accès accru aux services essentiels. Un pays peut donc s'enrichir sans nécessairement améliorer le bien-être de l'ensemble de sa population.</p>
+
+<h2 class="section">Un enjeu central du monde contemporain</h2>
+<p>La répartition de la richesse influence directement :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les relations entre les pays</td></tr>
+  <tr class="gr"><td>• Les tensions sociales</td></tr>
+  <tr class="gr"><td>• Les choix politiques et économiques</td></tr>
+</table>
+<p>Elle est au cœur de nombreux enjeux du monde contemporain et permet de mieux comprendre les inégalités, les conflits et les débats actuels.</p>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 2 : Les causes de la disparité de la richesse</h1>
+<h3 class="subsection">Des origines historiques et économiques durables</h3>
+<p>La répartition inégale de la richesse dans le monde ne s'explique pas uniquement par des différences actuelles de performance économique. Elle trouve ses origines dans des processus historiques de longue durée, combinés à des mécanismes économiques contemporains qui tendent à maintenir, voire à accentuer, les écarts entre les pays et les régions du monde.</p>
+
+<h2 class="section">Le colonialisme — Une accumulation inégale des richesses</h2>
+<p>Le colonialisme a joué un rôle central dans la formation des inégalités économiques mondiales. Pendant plusieurs siècles, des puissances européennes ont contrôlé de vastes territoires en :</p>
+<table class="nt">
+  <tr class="gr"><td>• Afrique</td></tr>
+  <tr class="gr"><td>• Asie</td></tr>
+  <tr class="gr"><td>• Amérique latine</td></tr>
+</table>
+<p>Ces territoires ont été intégrés à l'économie mondiale principalement comme fournisseurs de matières premières. Les ressources extraites des colonies :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les métaux</td></tr>
+  <tr class="gr"><td>• Les produits agricoles</td></tr>
+  <tr class="gr"><td>• Les ressources énergétiques</td></tr>
+</table>
+<p>ont enrichi les pays colonisateurs, tandis que les colonies ont vu leur développement économique freiné.</p>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Un pays riche… sans usines</div>
+  <div class="bbox-body">Pendant la période coloniale, certains territoires produisaient énormément de richesses. Le problème ? Ils n'avaient pas le droit de transformer ce qu'ils produisaient. Le coton, le cacao ou les minerais partaient à l'étranger… et revenaient sous forme de produits transformés, beaucoup plus chers.<br><em>Produire ne signifie pas s'enrichir.</em></div>
+  <div class="bbox-foot">Le problème n'est pas l'absence de richesse, mais la manière dont elle est répartie.</div>
+</div>
+
+<h2 class="section">Le néocolonialisme — Une dépendance qui persiste</h2>
+<p>Même après la fin officielle du colonialisme, de nombreux pays sont demeurés économiquement dépendants. Le néocolonialisme désigne les formes de domination indirecte exercées par :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les grandes puissances économiques</td></tr>
+  <tr class="gr"><td>• Les entreprises multinationales</td></tr>
+  <tr class="gr"><td>• Les institutions financières internationales</td></tr>
+</table>
+<p>Cette dépendance limite la capacité de certains États à contrôler pleinement leur développement économique.</p>
+
+<h2 class="section">Le rôle des entreprises multinationales</h2>
+<p>Les entreprises multinationales jouent un rôle important dans l'économie mondiale. Elles investissent dans plusieurs pays, souvent pour exploiter :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des ressources naturelles</td></tr>
+  <tr class="gr"><td>• Une main-d'œuvre peu coûteuse</td></tr>
+  <tr class="gr"><td>• Des marchés émergents</td></tr>
+</table>
+<p>Cependant, une grande partie des profits générés est rapatriée vers les pays d'origine des entreprises, ce qui réduit les retombées économiques locales.</p>
+
+<h2 class="section">Les rapports de force économiques</h2>
+<p>Les échanges économiques mondiaux ne se font pas entre partenaires égaux. Les pays les plus riches disposent :</p>
+<ul class="clist">
+  <li>d'un pouvoir de négociation plus important</li>
+  <li>d'un meilleur accès aux marchés</li>
+  <li>d'une capacité financière accrue</li>
+</ul>
+
+<h2 class="section">La dette internationale — Un frein au développement</h2>
+<p>De nombreux pays en développement sont lourdement endettés. Une part importante de leurs revenus sert à :</p>
+<ul class="clist">
+  <li>rembourser les intérêts de la dette</li>
+  <li>honorer les engagements financiers</li>
+</ul>
+<p>Cette situation limite les investissements dans :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'éducation</td></tr>
+  <tr class="gr"><td>• La santé</td></tr>
+  <tr class="gr"><td>• Les infrastructures</td></tr>
+</table>
+<p>La dette contribue ainsi au maintien des inégalités économiques.</p>
+
+<h2 class="section">Les politiques économiques internes</h2>
+<p>Les choix politiques internes influencent aussi la répartition de la richesse. Des politiques favorisant :</p>
+<table class="nt">
+  <tr class="gr"><td>• La concentration du capital</td></tr>
+  <tr class="gr"><td>• Une fiscalité peu redistributive</td></tr>
+  <tr class="gr"><td>• La corruption</td></tr>
+</table>
+<p>peuvent accentuer les inégalités, même dans des pays disposant de ressources importantes.</p>
+
+<h2 class="section">Une combinaison de facteurs</h2>
+<p>La disparité de la richesse ne s'explique jamais par une seule cause. Elle résulte de :</p>
+<ul class="clist">
+  <li>l'héritage historique</li>
+  <li>la structure de l'économie mondiale</li>
+  <li>les rapports de pouvoir</li>
+  <li>les choix politiques nationaux</li>
+</ul>
+<p>Ces facteurs s'entrecroisent et se renforcent mutuellement. La disparité de la richesse est donc le produit d'un long processus historique et économique.</p>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 3 : Mesurer la richesse et les inégalités</h1>
+<h3 class="subsection">Des indicateurs pour comparer, avec des limites</h3>
+<p>Pour analyser la répartition de la richesse dans le monde, il est nécessaire d'utiliser des indicateurs économiques et sociaux. Ces indicateurs permettent de comparer les pays entre eux, d'observer des tendances et d'évaluer les écarts de richesse. Toutefois, aucun indicateur ne permet à lui seul de rendre compte de toute la réalité économique et sociale d'un pays.</p>
+
+<h2 class="section">Le produit intérieur brut (PIB)</h2>
+<p>Le produit intérieur brut correspond à la valeur totale des biens et des services produits dans un pays au cours d'une année. Le PIB permet de mesurer :</p>
+<table class="nt">
+  <tr class="gr"><td>• La taille de l'économie d'un pays</td></tr>
+  <tr class="gr"><td>• Son niveau d'activité économique</td></tr>
+</table>
+<p>Un PIB élevé indique une forte capacité de production. Cependant, il ne dit rien sur la manière dont la richesse est répartie au sein de la population.</p>
+
+<h2 class="section">Le PIB par habitant — Une moyenne trompeuse</h2>
+<p>Le PIB par habitant est obtenu en divisant le PIB total par le nombre d'habitants. Il permet d'estimer le niveau de richesse moyen d'un pays. Toutefois, il s'agit d'une moyenne qui peut masquer de fortes inégalités. Le PIB ne tient pas compte :</p>
+<table class="nt">
+  <tr class="gr"><td>• De la répartition de la richesse</td><td>• Des inégalités sociales</td></tr>
+  <tr class="gr"><td>• De l'économie informelle</td><td>• De la qualité de vie</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Une moyenne qui ment</div>
+  <div class="bbox-body">Imagine une classe où un élève gagne 1 million de dollars… et tous les autres, presque rien. Sur papier, la classe semble très riche.</div>
+  <div class="bbox-foot">Le PIB par habitant fonctionne de la même façon : il peut cacher une pauvreté bien réelle.</div>
+</div>
+
+<h2 class="section">L'indice de développement humain (IDH)</h2>
+<p>L'indice de développement humain vise à mesurer le niveau de développement d'un pays de manière plus globale. Il combine :</p>
+<table class="nt">
+  <tr class="gr"><td>• Le revenu par habitant</td></tr>
+  <tr class="gr"><td>• L'espérance de vie</td></tr>
+  <tr class="gr"><td>• Le niveau d'éducation</td></tr>
+</table>
+<p>L'IDH met en évidence les inégalités de développement entre les pays.</p>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Deux pays, même richesse, deux vies différentes</div>
+  <div class="bbox-body">Deux pays peuvent produire une richesse semblable. Dans l'un : on vit plus longtemps, on va plus longtemps à l'école, on a accès aux soins. Dans l'autre, non.</div>
+  <div class="bbox-foot">La richesse ne garantit pas le bien-être. Les choix politiques comptent.</div>
+</div>
+
+<h2 class="section">Le coefficient de Gini — Mesurer les inégalités internes</h2>
+<p>Le coefficient de Gini permet de mesurer le degré d'inégalité dans la répartition des revenus à l'intérieur d'un pays. Plus le coefficient est élevé, plus les inégalités sont importantes. Un coefficient faible indique une répartition plus égalitaire des revenus.</p>
+
+<h2 class="section">Comparer les pays avec prudence</h2>
+<p>Les indicateurs économiques sont utiles, mais ils doivent être interprétés avec prudence. Ils ne reflètent pas toujours :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les réalités locales</td></tr>
+  <tr class="gr"><td>• Les disparités régionales</td></tr>
+  <tr class="gr"><td>• Les conditions de vie réelles</td></tr>
+</table>
+
+<h2 class="section">Des outils pour comprendre, pas pour simplifier</h2>
+<p>Les indicateurs de richesse ne donnent pas de réponses toutes faites. Ils servent à :</p>
+<ul class="clist">
+  <li>observer des tendances</li>
+  <li>comparer des situations</li>
+  <li>alimenter la réflexion</li>
+</ul>
+<p>Ils doivent être utilisés comme des outils d'analyse, et non comme des vérités absolues.</p>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 4 : Les niveaux de développement et la croissance économique</h1>
+<h3 class="subsection">Produire plus ne signifie pas toujours vivre mieux</h3>
+<p>Pour analyser la répartition de la richesse dans le monde, il est nécessaire de distinguer la croissance économique du développement. Ces deux notions sont liées, mais elles ne recouvrent pas la même réalité. Un pays peut produire davantage de richesses sans que les conditions de vie de sa population ne s'améliorent réellement.</p>
+
+<h2 class="section">La croissance économique — Une augmentation de la production</h2>
+<p>La croissance économique correspond à l'augmentation de la production de biens et de services dans un pays sur une période donnée. Elle est généralement mesurée à l'aide du PIB. La croissance indique que l'économie produit plus, mais elle ne dit rien sur la façon dont cette richesse est utilisée ou répartie.</p>
+
+<h2 class="section">Des croissances inégales dans le monde</h2>
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Produire plus sans vivre mieux</div>
+  <div class="bbox-body">Certains pays affichent une forte croissance économique. Les chiffres montent. Les graphiques sont bons. Mais sur le terrain : les écoles manquent de ressources, les hôpitaux sont surchargés, la majorité de la population ne voit aucune amélioration.</div>
+  <div class="bbox-foot">Produire plus ne suffit pas. Encore faut-il que la richesse serve à la population.</div>
+</div>
+
+<h2 class="section">Le développement — Une amélioration globale des conditions de vie</h2>
+<p>Le développement renvoie à l'amélioration des conditions de vie de la population. Il inclut :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'accès à l'éducation</td></tr>
+  <tr class="gr"><td>• L'accès aux soins de santé</td></tr>
+  <tr class="gr"><td>• La réduction de la pauvreté</td></tr>
+  <tr class="gr"><td>• L'amélioration des infrastructures</td></tr>
+  <tr class="gr"><td>• Une plus grande égalité des chances</td></tr>
+</table>
+
+<h2 class="section">Des pays riches, mais peu développés pour tous</h2>
+<p>Certains pays produisent beaucoup de richesses, mais une grande partie de leur population n'en bénéficie pas. Dans ces cas, la croissance profite surtout à :</p>
+<table class="nt">
+  <tr class="gr"><td>• Une minorité</td></tr>
+  <tr class="gr"><td>• Certains secteurs économiques</td></tr>
+  <tr class="gr"><td>• Certaines régions</td></tr>
+</table>
+
+<h2 class="section">Des pays pauvres, mais en transformation</h2>
+<p>À l'inverse, certains pays disposent de ressources économiques limitées, mais investissent davantage dans :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'éducation</td></tr>
+  <tr class="gr"><td>• La santé</td></tr>
+  <tr class="gr"><td>• Les infrastructures</td></tr>
+</table>
+<p>Ces choix peuvent favoriser une amélioration progressive des conditions de vie, même en l'absence d'une forte croissance économique.</p>
+
+<h2 class="section">Les catégories de pays — Une classification imparfaite</h2>
+<p>Pour analyser le développement, on classe souvent les pays en différentes catégories. On distingue généralement :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les pays développés</td></tr>
+  <tr class="gr"><td>• Les pays en développement (BRICS)</td></tr>
+  <tr class="gr"><td>• Les pays moins avancés</td></tr>
+</table>
+<p>Ces catégories permettent de comparer les situations, mais elles simplifient une réalité beaucoup plus nuancée.</p>
+
+<h2 class="section">Des trajectoires de développement différentes</h2>
+<p>Chaque pays suit une trajectoire de développement qui lui est propre. Cette trajectoire dépend :</p>
+<ul class="clist">
+  <li>de l'histoire</li>
+  <li>des ressources disponibles</li>
+  <li>des choix politiques</li>
+  <li>du contexte international</li>
+</ul>
+<p>Il n'existe pas un seul modèle de développement valable pour tous les pays.</p>
+
+<h2 class="section">Le rôle des politiques publiques</h2>
+<p>Les politiques publiques influencent fortement le lien entre croissance et développement. Les investissements dans l'éducation, la santé et les services sociaux permettent de transformer la croissance économique en amélioration concrète des conditions de vie. Sans ces politiques, la croissance peut renforcer les inégalités.</p>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 5 : Les ressources naturelles, la dette et la dépendance économique</h1>
+<h3 class="subsection">Richesse potentielle et limites réelles</h3>
+<p>La présence de ressources naturelles est souvent associée à l'idée de richesse. Pourtant, dans le monde contemporain, plusieurs pays riches en ressources naturelles demeurent économiquement fragiles. Les ressources naturelles peuvent représenter une opportunité, mais aussi une contrainte.</p>
+
+<h2 class="section">Les ressources naturelles — Une richesse inégalement répartie</h2>
+<p>Les ressources naturelles, comme :</p>
+<table class="nt">
+  <tr class="gr"><td>• Le pétrole</td><td>• Les minerais</td></tr>
+  <tr class="gr"><td>• Le gaz</td><td>• Certaines ressources agricoles</td></tr>
+</table>
+<p>sont réparties de façon inégale sur la planète. Cependant, la simple présence de ressources ne suffit pas à assurer une croissance durable.</p>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Riche en ressources, pauvre en résultats</div>
+  <div class="bbox-body">Certains pays possèdent d'immenses réserves de pétrole ou de minerais. Pourtant, une grande partie de la population reste pauvre. Pourquoi ? Parce que les ressources sont exportées brutes, les profits partent ailleurs, et les retombées locales sont limitées.</div>
+  <div class="bbox-foot">Avoir des ressources ne garantit pas la richesse.</div>
+</div>
+
+<h2 class="section">L'exploitation des ressources — Une valeur ajoutée limitée</h2>
+<p>Dans plusieurs pays en développement, les ressources naturelles sont exportées à l'état brut. Cela signifie que :</p>
+<table class="nt">
+  <tr class="gr"><td>• La transformation est réalisée ailleurs</td></tr>
+  <tr class="gr"><td>• La valeur ajoutée profite surtout aux pays industrialisés</td></tr>
+  <tr class="gr"><td>• Les retombées économiques locales sont limitées</td></tr>
+</table>
+<p>Ce mode d'exploitation renforce la dépendance économique et limite la diversification des économies locales.</p>
+
+<h2 class="section">La dette internationale — Un frein au développement</h2>
+<p>De nombreux pays en développement ont contracté d'importantes dettes pour financer leur croissance ou répondre à des besoins urgents. Une part importante de leurs revenus est consacrée :</p>
+<table class="nt">
+  <tr class="gr"><td>• Au remboursement des intérêts</td></tr>
+  <tr class="gr"><td>• Au service de la dette</td></tr>
+</table>
+<p>Ces sommes ne peuvent donc pas être investies dans l'éducation, la santé ou les infrastructures.</p>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Payer avant d'investir</div>
+  <div class="bbox-body">Dans certains pays, une grande partie du budget sert à rembourser la dette. Résultat : moins d'argent pour l'éducation, moins pour la santé, moins pour les infrastructures.</div>
+  <div class="bbox-foot">Un pays peut travailler surtout pour payer son passé.</div>
+</div>
+
+<h2 class="section">Les institutions financières internationales</h2>
+<p>Certaines institutions jouent un rôle majeur dans la gestion de la dette. Elles offrent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des prêts</td></tr>
+  <tr class="gr"><td>• Des aides financières</td></tr>
+  <tr class="gr"><td>• Des programmes d'ajustement</td></tr>
+</table>
+<p>Cependant, ces interventions peuvent aussi imposer des réformes qui ont des effets sociaux importants sur la population.</p>
+
+<h2 class="section">Le cercle de la dépendance économique</h2>
+<p>La combinaison d'une économie peu diversifiée, d'une forte dépendance aux ressources et d'un endettement élevé peut enfermer certains pays dans un cercle de dépendance difficile à briser. Ce cercle contribue au maintien des écarts de richesse à l'échelle mondiale.</p>
+
+<h2 class="section">Des stratégies de sortie — Un processus complexe</h2>
+<p>Pour réduire la dépendance, certains pays cherchent à :</p>
+<table class="nt">
+  <tr class="gr"><td>• Diversifier leur économie</td></tr>
+  <tr class="gr"><td>• Transformer localement leurs ressources</td></tr>
+  <tr class="gr"><td>• Investir dans le capital humain</td></tr>
+</table>
+<p>Ces stratégies demandent du temps, des investissements et une stabilité politique.</p>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 6 : Les inégalités internes au sein des sociétés</h1>
+<h3 class="subsection">Des écarts visibles à l'intérieur même des pays</h3>
+<p>La répartition inégale de la richesse ne concerne pas uniquement les relations entre les pays. À l'intérieur même des États, on observe souvent des écarts importants entre les individus, les groupes sociaux et les régions.</p>
+
+<h2 class="section">Des écarts de revenus importants</h2>
+<p>Dans de nombreux pays, les revenus sont répartis de manière inégale. Ces écarts peuvent être observés entre :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les classes sociales</td></tr>
+  <tr class="gr"><td>• Les professions</td></tr>
+  <tr class="gr"><td>• Les régions</td></tr>
+</table>
+
+<h2 class="section">Des inégalités liées à l'accès aux services</h2>
+<p>Les écarts de richesse se traduisent par des différences d'accès aux services essentiels. Les populations les plus favorisées ont généralement un meilleur accès à une éducation de qualité, aux soins de santé et à un logement adéquat.</p>
+
+<h2 class="section">Des disparités régionales</h2>
+<p>À l'intérieur d'un même pays, certaines régions sont plus riches que d'autres. Les régions urbaines et industrialisées concentrent souvent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les emplois</td></tr>
+  <tr class="gr"><td>• Les infrastructures</td></tr>
+  <tr class="gr"><td>• Les investissements</td></tr>
+</table>
+
+<h2 class="section">Le rôle de l'éducation</h2>
+<p>L'éducation joue un rôle central dans la répartition de la richesse. Un niveau de scolarité plus élevé permet généralement :</p>
+<table class="nt">
+  <tr class="gr"><td>• Un meilleur accès à l'emploi</td></tr>
+  <tr class="gr"><td>• Des revenus plus élevés</td></tr>
+  <tr class="gr"><td>• Une plus grande mobilité sociale</td></tr>
+</table>
+
+<h2 class="section">Des inégalités selon les groupes sociaux</h2>
+<p>Les inégalités internes peuvent aussi être liées à :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'origine sociale</td></tr>
+  <tr class="gr"><td>• Le genre</td></tr>
+  <tr class="gr"><td>• L'appartenance à une minorité</td></tr>
+</table>
+
+<h2 class="section">Les conséquences sociales des inégalités internes</h2>
+<p>Des inégalités trop importantes peuvent avoir des effets négatifs sur la société. Elles peuvent entraîner :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des tensions sociales</td></tr>
+  <tr class="gr"><td>• Un sentiment d'exclusion</td></tr>
+  <tr class="gr"><td>• Une perte de confiance envers les institutions</td></tr>
+</table>
+<p>Ces effets peuvent fragiliser la cohésion sociale et la stabilité politique.</p>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Pays riche ne veut pas dire égalitaire</div>
+  <div class="bbox-body">Même dans des pays très riches, certaines populations vivent loin des services, ont un accès limité à l'éducation, cumulent les obstacles.</div>
+  <div class="bbox-foot">La richesse nationale ne garantit pas l'égalité des chances.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 7 : Les solutions envisagées pour réduire les inégalités de richesse</h1>
+<h3 class="subsection">Des réponses partielles à un problème complexe</h3>
+<p>Face aux inégalités de richesse observées à l'échelle mondiale et à l'intérieur des sociétés, différents acteurs proposent des solutions pour réduire les écarts. Ces solutions ne visent pas toutes à atteindre une égalité parfaite, mais plutôt à limiter les inégalités excessives et à améliorer les conditions de vie des populations les plus vulnérables.</p>
+
+<h2 class="section">La redistribution des richesses — Un rôle central de l'État</h2>
+<p>La redistribution consiste à prélever une partie de la richesse produite afin de la redistribuer sous forme de services ou d'aides. Les États utilisent notamment :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'impôt</td><td>• Les programmes sociaux</td><td>• Les services publics</td></tr>
+</table>
+<p>La redistribution permet de réduire les écarts de revenus et de favoriser l'accès de tous aux services essentiels.</p>
+
+<h2 class="section">Les politiques fiscales — Un outil d'intervention</h2>
+<p>Les politiques fiscales déterminent la manière dont les impôts sont perçus. Une fiscalité progressive impose davantage les revenus élevés que les revenus plus faibles. Ce type de fiscalité vise à réduire les inégalités en demandant un effort plus important aux personnes et aux entreprises les plus riches.</p>
+
+<h2 class="section">L'investissement dans les services publics</h2>
+<p>L'accès à :</p>
+<table class="nt">
+  <tr class="gr"><td>• Une éducation de qualité</td></tr>
+  <tr class="gr"><td>• Des soins de santé accessibles</td></tr>
+  <tr class="gr"><td>• Des infrastructures adéquates</td></tr>
+</table>
+<p>permet d'améliorer les conditions de vie et de favoriser l'égalité des chances, même lorsque les revenus demeurent inégaux.</p>
+
+<h2 class="section">L'aide internationale au développement</h2>
+<p>À l'échelle mondiale, certains pays plus riches offrent une aide financière ou technique aux pays plus pauvres. Cette aide peut servir à financer des projets de développement, soutenir les systèmes de santé et d'éducation, et améliorer les infrastructures. Cependant, l'aide internationale demeure souvent insuffisante et inégalement répartie.</p>
+
+<h2 class="section">La coopération internationale</h2>
+<p>La coopération internationale vise à établir des règles communes entre les États. Elle concerne notamment :</p>
+<table class="nt">
+  <tr class="gr"><td>• Le commerce international</td></tr>
+  <tr class="gr"><td>• La fiscalité des entreprises multinationales</td></tr>
+  <tr class="gr"><td>• La lutte contre l'évasion fiscale</td></tr>
+</table>
+<p>Une meilleure coopération pourrait contribuer à une répartition plus équitable de la richesse mondiale.</p>
+
+<h2 class="section">Un enjeu à long terme</h2>
+<p>La réduction des inégalités de richesse est un processus de longue durée. Elle nécessite :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des politiques cohérentes</td></tr>
+  <tr class="gr"><td>• Des investissements soutenus</td></tr>
+  <tr class="gr"><td>• Une collaboration entre les acteurs économiques et politiques</td></tr>
+</table>
+<p>Les solutions doivent s'inscrire dans le temps pour produire des effets durables.</p>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 8 : Les limites des solutions et les enjeux actuels</h1>
+<h3 class="subsection">Réduire les inégalités sans les faire disparaître</h3>
+<p>Malgré les nombreuses solutions proposées pour réduire les inégalités de richesse, les écarts persistent à l'échelle mondiale et à l'intérieur des sociétés. Ces limites s'expliquent par la complexité du problème et par les contraintes économiques, politiques et sociales auxquelles les États sont confrontés.</p>
+
+<h2 class="section">Les contraintes budgétaires des États</h2>
+<p>Les États doivent composer avec des ressources financières limitées. Les investissements dans les services publics, l'éducation ou la santé exigent des budgets importants. Dans certains pays, le poids de la dette ou la faiblesse des revenus fiscaux limite la capacité de l'État à agir efficacement contre les inégalités.</p>
+
+<h2 class="section">La mondialisation économique — Un cadre difficile à contrôler</h2>
+<p>La mondialisation complique la lutte contre les inégalités de richesse. Les capitaux, les entreprises et les investissements circulent rapidement d'un pays à l'autre. Cette mobilité rend plus difficile :</p>
+<table class="nt">
+  <tr class="gr"><td>• La taxation des grandes entreprises</td></tr>
+  <tr class="gr"><td>• La lutte contre l'évasion fiscale</td></tr>
+  <tr class="gr"><td>• La régulation des marchés</td></tr>
+</table>
+
+<h2 class="section">Des inégalités qui se reproduisent</h2>
+<p>Les inégalités de richesse tendent à se reproduire dans le temps. Les avantages économiques et sociaux se transmettent souvent d'une génération à l'autre, notamment par l'éducation, le patrimoine et les réseaux sociaux. Cette reproduction rend les inégalités difficiles à réduire rapidement.</p>
+
+<h2 class="section">Des résultats variables selon les pays</h2>
+<p>Les politiques de réduction des inégalités n'ont pas les mêmes effets partout. Dans certains pays, les résultats sont plus limités en raison :</p>
+<ul class="clist">
+  <li>de la corruption</li>
+  <li>de l'instabilité politique</li>
+  <li>de l'inefficacité des institutions</li>
+</ul>
+
+<h2 class="section">Un défi pour le monde contemporain</h2>
+<p>La réduction des inégalités de richesse constitue un défi majeur pour les sociétés contemporaines. Elle nécessite :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des choix politiques clairs</td></tr>
+  <tr class="gr"><td>• Une coopération internationale accrue</td></tr>
+  <tr class="gr"><td>• Des politiques à long terme</td></tr>
+</table>
+<p>Malgré leurs limites, les solutions mises en place demeurent essentielles pour éviter une aggravation des écarts.</p>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Une solution ici, un problème ailleurs</div>
+  <div class="bbox-body">Une politique qui réduit les inégalités dans un pays peut échouer ailleurs. Pourquoi ? Contexte différent, institutions différentes, rapports de force différents.</div>
+  <div class="bbox-foot">Il n'existe pas de solution magique aux inégalités.</div>
+</div>
+
+</div>
+<script>
+  const rows = () => document.querySelectorAll('tr.gr');
+  document.querySelectorAll('tr.gr').forEach(row => {
+    row.addEventListener('click', () => { row.classList.toggle('on'); updateCounter(); });
+  });
+  function revealAll() { rows().forEach(r => r.classList.add('on')); updateCounter(); }
+  function hideAll() { rows().forEach(r => r.classList.remove('on')); updateCounter(); }
+  function updateCounter() {
+    const total = rows().length;
+    const shown = document.querySelectorAll('tr.gr.on').length;
+    document.getElementById('ctr').textContent = `(${shown} / ${total} révélées)`;
+  }
+  updateCounter();
+</script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ÉDFIN – Travail – Notes interactives</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 16px; line-height: 1.6; color: #111; background: #d0d0d0; }
+  .topbar { position: fixed; top: 0; left: 0; right: 0; background: #1a1a2e; color: #fff; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; z-index: 200; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+  .topbar-title { font-size: 15px; font-weight: 700; }
+  .counter { font-size: 13px; color: #aac4ff; margin-left: 12px; font-weight: 400; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn { background: #4a90d9; color: #fff; border: none; padding: 7px 16px; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: 600; transition: background .15s; }
+  .btn:hover { background: #2f72b8; }
+  .btn.danger { background: #b03030; }
+  .btn.danger:hover { background: #8c2020; }
+  .page { max-width: 860px; margin: 72px auto 50px; background: #fff; padding: 50px 64px 60px; box-shadow: 0 4px 24px rgba(0,0,0,.18); }
+  h1.chapter { font-size: 21px; font-weight: 900; text-transform: uppercase; letter-spacing: .4px; margin: 44px 0 6px; border-bottom: 2px solid #111; padding-bottom: 4px; }
+  h1.chapter:first-of-type { margin-top: 0; }
+  h2.section { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .3px; margin: 26px 0 7px; }
+  h3.subsection { font-size: 15px; font-weight: 700; margin: 14px 0 6px; }
+  p { text-align: justify; margin-bottom: 9px; }
+  ul.clist { margin: 4px 0 10px 28px; }
+  ul.clist li { margin-bottom: 2px; }
+  hr.div { border: none; border-top: 2px solid #ccc; margin: 44px 0; }
+  table.nt { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  table.nt td { border: 1px solid #555; padding: 6px 12px; vertical-align: middle; font-size: 15px; }
+  tr.gr td { background: #b5b5b5; color: #b5b5b5; cursor: pointer; user-select: none; transition: background .18s, color .18s; }
+  tr.gr:hover td { background: #a0a0a0; color: #a0a0a0; }
+  tr.gr.on td { background: #eeeeee; color: #111; cursor: pointer; }
+  tr.gr.on:hover td { background: #e2e2e2; }
+  td.vide { background: #888 !important; color: #888 !important; cursor: default !important; }
+  tr.gr.on td.vide { background: #888 !important; color: #888 !important; }
+  .bbox { background: #111; color: #fff; border-radius: 8px; padding: 20px 32px; margin: 16px 0 18px; text-align: center; }
+  .bbox-title { font-style: italic; font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+  .bbox-body { font-style: italic; font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+  .bbox-foot { font-style: italic; font-weight: 600; font-size: 14px; }
+  .bbox-foot::before { content: '↪ '; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><span class="topbar-title">📚 ÉDFIN — Travail — Notes interactives</span><span class="counter" id="ctr"></span></div>
+  <div class="btn-group">
+    <button class="btn" onclick="revealAll()">Tout révéler</button>
+    <button class="btn danger" onclick="hideAll()">Tout masquer</button>
+  </div>
+</div>
+<div class="page">
+
+<h1 class="chapter">Chapitre 1 : Les règles relatives au travail au Québec</h1>
+<h3 class="subsection">Un cadre légal qui protège les travailleurs</h3>
+<p>Au Québec, le travail est encadré par des lois qui établissent des droits et des obligations pour les employeurs et les employés. Ces règles visent à assurer des conditions de travail équitables et à protéger les travailleurs.</p>
+
+<h2 class="section">La Loi sur les normes du travail</h2>
+<p>La Loi sur les normes du travail établit des conditions minimales de travail applicables à la plupart des travailleurs québécois. Elle définit notamment :</p>
+<table class="nt">
+  <tr class="gr"><td>• Le salaire minimum</td></tr>
+  <tr class="gr"><td>• La durée maximale de la semaine de travail</td></tr>
+  <tr class="gr"><td>• Les congés annuels payés</td></tr>
+  <tr class="gr"><td>• Les jours fériés</td></tr>
+</table>
+
+<h2 class="section">Le contrat de travail</h2>
+<p>Le contrat de travail est une entente entre un employeur et un employé. Il peut être verbal ou écrit. Un bon contrat précise :</p>
+<table class="nt">
+  <tr class="gr"><td>• Le poste occupé et les tâches à accomplir</td></tr>
+  <tr class="gr"><td>• Le salaire et les avantages sociaux</td></tr>
+  <tr class="gr"><td>• Les horaires et les conditions de travail</td></tr>
+  <tr class="gr"><td>• La durée du contrat (déterminée ou indéterminée)</td></tr>
+</table>
+
+<h2 class="section">Les droits fondamentaux des travailleurs</h2>
+<p>Tout travailleur québécois dispose de droits fondamentaux, notamment :</p>
+<table class="nt">
+  <tr class="gr"><td>• Le droit à un environnement de travail sécuritaire</td></tr>
+  <tr class="gr"><td>• Le droit à la protection contre le harcèlement</td></tr>
+  <tr class="gr"><td>• Le droit à la vie privée</td></tr>
+  <tr class="gr"><td>• Le droit à un préavis ou à une indemnité de départ</td></tr>
+</table>
+
+<h2 class="section">La protection contre la discrimination</h2>
+<p>La Charte des droits et libertés de la personne interdit la discrimination dans l'emploi. Les motifs de discrimination interdits incluent :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'âge</td><td>• La religion</td><td>• L'origine ethnique</td></tr>
+  <tr class="gr"><td>• Le sexe</td><td>• L'orientation sexuelle</td><td class="vide"></td></tr>
+</table>
+
+<h2 class="section">Les obligations de l'employé</h2>
+<p>Le travailleur a aussi des obligations envers son employeur. Il doit :</p>
+<table class="nt">
+  <tr class="gr"><td>• Respecter les politiques de l'entreprise</td></tr>
+  <tr class="gr"><td>• Exécuter son travail avec diligence</td></tr>
+  <tr class="gr"><td>• Aviser en cas d'absence</td></tr>
+  <tr class="gr"><td>• Respecter la confidentialité des informations</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Même sous 18 ans, des droits</div>
+  <div class="bbox-body">Les règles de travail s'appliquent dès le premier emploi, même pour les mineurs. Un employeur ne peut pas imposer n'importe quoi sous prétexte que l'employé est jeune ou nouveau.</div>
+  <div class="bbox-foot">Connaître ses droits, c'est pouvoir les exercer.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 2 : Le revenu de travail</h1>
+<h3 class="subsection">Du salaire brut au salaire net</h3>
+<p>Lorsqu'on reçoit une paie, le montant sur le chèque est souvent inférieur au salaire convenu. C'est parce que des déductions sont effectuées à la source. Comprendre la différence entre le salaire brut et le salaire net est essentiel pour gérer son budget.</p>
+
+<h2 class="section">Le salaire brut</h2>
+<p>Le salaire brut correspond au montant total gagné avant toute déduction. Il est calculé selon :</p>
+<p style="text-align:center; font-weight:700; background:#f5f5f5; padding:8px; border:1px solid #aaa; border-radius:4px; margin-bottom:12px;">Heures travaillées × Taux horaire</p>
+<p>Ou encore selon le salaire annuel convenu, divisé par le nombre de périodes de paie.</p>
+
+<h2 class="section">Les déductions obligatoires</h2>
+<p>Plusieurs montants sont déduits automatiquement du salaire brut :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'impôt provincial (Québec)</td></tr>
+  <tr class="gr"><td>• L'impôt fédéral (Canada)</td></tr>
+  <tr class="gr"><td>• Les cotisations au Régime de rentes du Québec (RRQ)</td></tr>
+  <tr class="gr"><td>• Les cotisations à l'assurance-emploi (AE)</td></tr>
+  <tr class="gr"><td>• Les cotisations au Fonds des services de santé (FSS)</td></tr>
+</table>
+
+<h2 class="section">Le salaire net</h2>
+<p>Le salaire net, ou salaire « dans les poches », est ce qui reste après toutes les déductions. C'est ce montant réel qui sert à payer les dépenses quotidiennes et à épargner.</p>
+
+<h2 class="section">Les avantages sociaux</h2>
+<p>En plus du salaire, certains emplois offrent des avantages sociaux qui augmentent la valeur réelle de la rémunération :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les assurances collectives (santé, dentaire)</td></tr>
+  <tr class="gr"><td>• Les régimes de retraite</td></tr>
+  <tr class="gr"><td>• Les congés supplémentaires</td></tr>
+</table>
+
+<h2 class="section">Le tallon de paie</h2>
+<p>Le talon de paie est un document remis à chaque période de paie. Il doit indiquer :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les heures travaillées</td></tr>
+  <tr class="gr"><td>• Le salaire brut</td></tr>
+  <tr class="gr"><td>• Chaque déduction et son montant</td></tr>
+  <tr class="gr"><td>• Le salaire net versé</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Ce qu'on annonce n'est pas ce qu'on reçoit</div>
+  <div class="bbox-body">Un salaire de 20 $/h annoncé ne signifie pas 20 $ nets dans les poches. Après déductions, on reçoit souvent entre 14 $ et 16 $ selon la situation. Savoir calculer son salaire net, c'est éviter les mauvaises surprises.</div>
+  <div class="bbox-foot">Savoir ce qu'on gagne vraiment permet de mieux planifier.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 3 : L'impôt sur le revenu</h1>
+<h3 class="subsection">Comprendre sa déclaration de revenus</h3>
+<p>Chaque année, les contribuables canadiens et québécois doivent produire une déclaration de revenus. Ce processus peut sembler compliqué, mais il repose sur des principes accessibles à comprendre.</p>
+
+<h2 class="section">À quoi sert l'impôt ?</h2>
+<p>L'impôt sur le revenu est la principale source de financement de l'État. Il permet de financer :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les services de santé</td></tr>
+  <tr class="gr"><td>• L'éducation publique</td></tr>
+  <tr class="gr"><td>• Les infrastructures (routes, ponts)</td></tr>
+  <tr class="gr"><td>• Les programmes sociaux</td></tr>
+</table>
+
+<h2 class="section">L'impôt progressif</h2>
+<p>Au Canada et au Québec, l'impôt est progressif. Cela signifie que :</p>
+<table class="nt">
+  <tr class="gr"><td>• Plus le revenu est élevé, plus le taux d'imposition est élevé</td></tr>
+  <tr class="gr"><td>• Les premiers dollars gagnés sont imposés à un taux plus bas</td></tr>
+  <tr class="gr"><td>• Les tranches de revenus plus élevées sont imposées à des taux plus élevés</td></tr>
+</table>
+
+<h2 class="section">La déclaration de revenus</h2>
+<p>La déclaration de revenus est le document qu'on remplit chaque année pour calculer l'impôt dû. Elle permet de déclarer tous ses revenus et de réclamer les crédits et déductions auxquels on a droit. Elle doit être produite au plus tard le 30 avril.</p>
+
+<h2 class="section">Les crédits d'impôt remboursables</h2>
+<p>Certains crédits d'impôt permettent de récupérer une partie de l'impôt payé. Parmi les crédits les plus courants pour les jeunes :</p>
+<table class="nt">
+  <tr class="gr"><td>• Le crédit pour frais de scolarité</td></tr>
+  <tr class="gr"><td>• Le crédit pour la TPS/TVH</td></tr>
+  <tr class="gr"><td>• Le crédit pour solidarité (Québec)</td></tr>
+</table>
+
+<h2 class="section">Le remboursement et le solde à payer</h2>
+<p>Deux résultats possibles à la déclaration :</p>
+<table class="nt">
+  <tr class="gr"><td>• Remboursement : on a trop payé d'impôt à la source → l'État rembourse la différence</td></tr>
+  <tr class="gr"><td>• Solde à payer : on n'a pas assez payé à la source → on doit verser la différence</td></tr>
+</table>
+
+<h2 class="section">L'importance de produire sa déclaration</h2>
+<p>Même si on gagne peu, produire sa déclaration est important car :</p>
+<table class="nt">
+  <tr class="gr"><td>• Cela permet de recevoir les crédits remboursables auxquels on a droit</td></tr>
+  <tr class="gr"><td>• Cela évite les pénalités pour non-production</td></tr>
+  <tr class="gr"><td>• Cela constitue le point de départ pour tous les programmes d'aide</td></tr>
+</table>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 4 : L'assurance-emploi et les congés parentaux</h1>
+<h3 class="subsection">Des filets de sécurité pour les travailleurs</h3>
+<p>L'assurance-emploi et les congés parentaux sont deux programmes qui offrent un soutien financier aux travailleurs dans des situations particulières. Comprendre leur fonctionnement est essentiel pour connaître ses droits.</p>
+
+<h2 class="section">L'assurance-emploi (AE)</h2>
+<p>L'assurance-emploi est un programme fédéral qui offre un revenu de remplacement temporaire aux personnes qui perdent leur emploi sans en être responsables. Elle couvre notamment :</p>
+<table class="nt">
+  <tr class="gr"><td>• La perte involontaire d'emploi (mise à pied, fin de contrat)</td></tr>
+  <tr class="gr"><td>• Certains cas de maladie ou de blessure</td></tr>
+  <tr class="gr"><td>• Les congés parentaux et de maternité</td></tr>
+</table>
+
+<h2 class="section">Les conditions d'admissibilité à l'AE</h2>
+<p>Pour recevoir des prestations d'assurance-emploi, le travailleur doit :</p>
+<table class="nt">
+  <tr class="gr"><td>• Avoir accumulé un nombre minimal d'heures assurables</td></tr>
+  <tr class="gr"><td>• Avoir perdu son emploi sans en être responsable</td></tr>
+  <tr class="gr"><td>• Être disponible et apte à travailler</td></tr>
+  <tr class="gr"><td>• Chercher activement un emploi</td></tr>
+</table>
+
+<h2 class="section">Le montant des prestations d'AE</h2>
+<p>Les prestations d'assurance-emploi représentent généralement :</p>
+<table class="nt">
+  <tr class="gr"><td>• 55 % du revenu hebdomadaire assurable</td></tr>
+  <tr class="gr"><td>• Jusqu'à un maximum annuel fixé par le gouvernement</td></tr>
+</table>
+
+<h2 class="section">Le Régime québécois d'assurance parentale (RQAP)</h2>
+<p>Le RQAP est un programme provincial distinct qui offre des prestations aux nouveaux parents québécois. Il est plus généreux que le programme fédéral et comprend :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des congés de maternité, de paternité et parentaux</td></tr>
+  <tr class="gr"><td>• Des taux de remplacement du revenu plus élevés</td></tr>
+  <tr class="gr"><td>• Une accessibilité élargie (travailleurs autonomes inclus)</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Cotiser pour être protégé</div>
+  <div class="bbox-body">À chaque paie, une cotisation est automatiquement prélevée pour l'assurance-emploi. C'est une assurance collective : tout le monde cotise, mais les prestations ne sont versées que lorsqu'on en a besoin.</div>
+  <div class="bbox-foot">Ce qu'on cotise aujourd'hui protège demain.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 5 : La conciliation études-travail</h1>
+<h3 class="subsection">Travailler sans compromettre son avenir</h3>
+<p>La conciliation études-travail est un défi quotidien pour de nombreux jeunes Québécois. Établir un équilibre sain entre les deux est possible, mais cela demande de la planification et une certaine discipline.</p>
+
+<h2 class="section">Les besoins financiers en cours d'études</h2>
+<p>Les étudiants travaillent souvent pour couvrir des besoins réels :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les dépenses de subsistance (loyer, nourriture, transport)</td></tr>
+  <tr class="gr"><td>• Les frais scolaires</td></tr>
+  <tr class="gr"><td>• Les loisirs et les dépenses personnelles</td></tr>
+</table>
+
+<h2 class="section">Le nombre d'heures recommandé</h2>
+<p>Pour maintenir un bon équilibre, il est généralement recommandé de ne pas dépasser :</p>
+<table class="nt">
+  <tr class="gr"><td>• 15 à 20 heures par semaine pendant les études à temps plein</td></tr>
+</table>
+<p>Au-delà de ce seuil, le risque de diminution des résultats scolaires augmente significativement.</p>
+
+<h2 class="section">Les stratégies pour mieux concilier</h2>
+<p>Des stratégies concrètes permettent de mieux gérer la conciliation :</p>
+<table class="nt">
+  <tr class="gr"><td>• Établir un horaire hebdomadaire rigoureux</td></tr>
+  <tr class="gr"><td>• Choisir un emploi compatible avec les horaires scolaires</td></tr>
+  <tr class="gr"><td>• Planifier les périodes d'examens à l'avance</td></tr>
+  <tr class="gr"><td>• Communiquer ouvertement avec son employeur</td></tr>
+</table>
+
+<h2 class="section">Reconnaître les signes d'alerte</h2>
+<p>Certains signes indiquent que la conciliation est mal équilibrée :</p>
+<table class="nt">
+  <tr class="gr"><td>• Baisse importante des résultats scolaires</td></tr>
+  <tr class="gr"><td>• Fatigue constante et troubles du sommeil</td></tr>
+  <tr class="gr"><td>• Sentiment de dépassement ou d'anxiété généralisée</td></tr>
+  <tr class="gr"><td>• Abandon de loisirs ou d'activités sociales importantes</td></tr>
+</table>
+
+<h2 class="section">L'impact à long terme</h2>
+<p>Les choix faits pendant les études ont des conséquences durables. Un équilibre sain favorise :</p>
+<table class="nt">
+  <tr class="gr"><td>• La réussite scolaire et l'obtention du diplôme</td></tr>
+  <tr class="gr"><td>• La santé mentale et physique</td></tr>
+  <tr class="gr"><td>• Une meilleure insertion sur le marché du travail après les études</td></tr>
+</table>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 6 : La fraude fiscale</h1>
+<h3 class="subsection">Un problème économique et social réel</h3>
+<p>La fraude fiscale consiste à dissimuler des revenus ou des actifs pour éviter de payer des impôts. C'est une pratique illégale qui a des conséquences importantes pour l'ensemble de la société.</p>
+
+<h2 class="section">Qu'est-ce que la fraude fiscale ?</h2>
+<p>La fraude fiscale peut prendre différentes formes :</p>
+<table class="nt">
+  <tr class="gr"><td>• Ne pas déclarer des revenus gagnés (travail au noir)</td></tr>
+  <tr class="gr"><td>• Réclamer de faux remboursements ou de fausses dépenses</td></tr>
+  <tr class="gr"><td>• Cacher des actifs à l'étranger</td></tr>
+</table>
+
+<h2 class="section">Fraude fiscale vs évasion fiscale</h2>
+<p>Il est important de distinguer deux notions :</p>
+<table class="nt">
+  <tr class="gr"><td>• Fraude fiscale : illégale, implique des fausses déclarations délibérées</td></tr>
+  <tr class="gr"><td>• Évasion fiscale : légale mais controversée, utilise des failles légales pour réduire son impôt</td></tr>
+</table>
+
+<h2 class="section">Les conséquences de la fraude fiscale</h2>
+<p>Pour la personne prise en faute, les conséquences peuvent être sévères :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des amendes importantes</td></tr>
+  <tr class="gr"><td>• Des intérêts sur les sommes dues</td></tr>
+  <tr class="gr"><td>• Des poursuites pénales</td></tr>
+  <tr class="gr"><td>• Une peine d'emprisonnement dans les cas graves</td></tr>
+</table>
+
+<h2 class="section">Les effets sur la société</h2>
+<p>La fraude fiscale nuit à l'ensemble de la collectivité :</p>
+<table class="nt">
+  <tr class="gr"><td>• Elle réduit les revenus disponibles pour les services publics</td></tr>
+  <tr class="gr"><td>• Elle crée une concurrence déloyale entre entreprises</td></tr>
+  <tr class="gr"><td>• Elle transfère le fardeau fiscal sur les contribuables honnêtes</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Un milliard, ça construit des routes</div>
+  <div class="bbox-body">Au Québec, on estime que l'économie souterraine et la fraude fiscale coûtent des centaines de millions de dollars par année à l'État. C'est autant de moins pour les hôpitaux, les écoles et les services à la population.</div>
+  <div class="bbox-foot">La fraude fiscale touche tout le monde, même ceux qui ne fraudent pas.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 7 : Lire le monde du travail</h1>
+<h3 class="subsection">Comprendre les grandes tendances du marché</h3>
+<p>Le marché du travail est en constante évolution. Pour s'y adapter et y réussir, il est essentiel de comprendre les tendances, les nouvelles réalités et les compétences qui seront valorisées dans l'avenir.</p>
+
+<h2 class="section">Les transformations récentes du marché du travail</h2>
+<p>Le marché du travail a subi d'importantes transformations au cours des dernières décennies :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'automatisation et l'intelligence artificielle transforment de nombreux emplois</td></tr>
+  <tr class="gr"><td>• La mondialisation crée de la concurrence et de nouvelles opportunités</td></tr>
+  <tr class="gr"><td>• Le télétravail modifie les modes d'organisation du travail</td></tr>
+</table>
+
+<h2 class="section">Les secteurs en croissance</h2>
+<p>Certains secteurs offrent de nombreuses perspectives d'emploi :</p>
+<table class="nt">
+  <tr class="gr"><td>• La santé et les services sociaux</td></tr>
+  <tr class="gr"><td>• Les technologies de l'information</td></tr>
+  <tr class="gr"><td>• Les énergies renouvelables et l'environnement</td></tr>
+  <tr class="gr"><td>• L'éducation et la formation</td></tr>
+</table>
+
+<h2 class="section">Les compétences du 21e siècle</h2>
+<p>Les employeurs recherchent de plus en plus des travailleurs capables de :</p>
+<table class="nt">
+  <tr class="gr"><td>• S'adapter rapidement aux changements</td></tr>
+  <tr class="gr"><td>• Collaborer en équipes diversifiées</td></tr>
+  <tr class="gr"><td>• Résoudre des problèmes complexes</td></tr>
+  <tr class="gr"><td>• Communiquer efficacement</td></tr>
+</table>
+
+<h2 class="section">La formation continue</h2>
+<p>Dans un marché du travail en constante évolution, la formation initiale ne suffit plus. La formation continue permet de :</p>
+<table class="nt">
+  <tr class="gr"><td>• Maintenir ses compétences à jour</td></tr>
+  <tr class="gr"><td>• S'adapter aux nouvelles technologies</td></tr>
+  <tr class="gr"><td>• Améliorer ses possibilités d'avancement</td></tr>
+</table>
+
+<h2 class="section">Les nouvelles formes de travail</h2>
+<p>Le marché du travail voit émerger de nouvelles réalités :</p>
+<table class="nt">
+  <tr class="gr"><td>• Le travail autonome et la pige</td></tr>
+  <tr class="gr"><td>• Les contrats à durée déterminée</td></tr>
+  <tr class="gr"><td>• Les emplois dans l'économie de plateforme</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Les emplois de demain n'existent pas encore</div>
+  <div class="bbox-body">Des études estiment qu'une grande partie des emplois qui existeront en 2030 n'existent pas encore aujourd'hui. Se préparer à un monde du travail en transformation, c'est cultiver la capacité d'apprendre tout au long de sa vie.</div>
+  <div class="bbox-foot">La formation initiale est un point de départ, pas une destination.</div>
+</div>
+
+</div>
+<script>
+  const rows = () => document.querySelectorAll('tr.gr');
+  document.querySelectorAll('tr.gr').forEach(row => {
+    row.addEventListener('click', () => { row.classList.toggle('on'); updateCounter(); });
+  });
+  function revealAll() { rows().forEach(r => r.classList.add('on')); updateCounter(); }
+  function hideAll() { rows().forEach(r => r.classList.remove('on')); updateCounter(); }
+  function updateCounter() {
+    const total = rows().length;
+    const shown = document.querySelectorAll('tr.gr.on').length;
+    document.getElementById('ctr').textContent = `(${shown} / ${total} révélées)`;
+  }
+  updateCounter();
+</script>
+</body>
+</html>

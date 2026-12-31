@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONDE & FINANCE+</title>
+    
+    <!-- PWA & Android Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0a0c">
+
+    <!-- iOS / Safari Meta Tags (Pour forcer l'ajout sur écran d'accueil iPhone) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="M&F+">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <style>
+        :root {
+            --m-blue: #00D2FF;        
+            --f-emerald: #00FF95; 
+            --n-black: #0a0a0c;
+            --glass: rgba(255, 255, 255, 0.07);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--n-black);
+            background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)), url('hero_bg.png');
+            background-attachment: fixed;
+            background-size: cover;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        nav {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4%;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 12, 0.75);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo { 
+            font-size: 2rem; 
+            font-weight: 900; 
+            text-decoration: none; 
+            color: white; 
+            letter-spacing: -1px; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+        }
+        .logo img { height: 45px; width: auto; border-radius: 6px; }
+        .logo .blue { color: var(--m-blue); }
+        .logo .green { color: var(--f-emerald); }
+        .logo .white { color: white; }
+
+        .digital-clock-container {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(0, 210, 255, 0.4);
+            padding: 10px 26px;
+            border-radius: 35px;
+            backdrop-filter: blur(12px);
+            box-shadow: inset 0 0 15px rgba(0, 210, 255, 0.15), 0 4px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .clock-status-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--f-emerald);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--f-emerald);
+            animation: pulse-dot 1.8s infinite ease-in-out;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.75); }
+        }
+
+        .digital-clock { 
+            font-family: 'SF Mono', 'Roboto Mono', 'Cascadia Code', 'Consolas', monospace;
+            font-size: 1.45rem; 
+            font-weight: 700; 
+            color: #ffffff;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(0, 210, 255, 0.7);
+        }
+
+        .badge-recup {
+            border: 2px solid var(--m-blue);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            color: white;
+            animation: pulse-neon 2s infinite ease-in-out;
+            background: rgba(0, 210, 255, 0.1);
+        }
+
+        @keyframes pulse-neon {
+            0% { box-shadow: 0 0 5px var(--m-blue); border-color: var(--m-blue); }
+            50% { box-shadow: 0 0 25px var(--m-blue), inset 0 0 10px var(--m-blue); border-color: #fff; }
+            100% { box-shadow: 0 0 5px var(--m-blue); border-color: var(--m-blue); }
+        }
+
+        .section-header { margin: 40px 0 25px 4%; padding-left: 20px; }
+        .theme-monde { border-left: 5px solid var(--m-blue); }
+        .theme-finance { border-left: 5px solid var(--f-emerald); }
+        
+        .header-sub { display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 4px; color: rgba(255,255,255,0.6); margin-bottom: 2px; }
+        .theme-monde .header-main { color: var(--m-blue); font-size: 2rem; text-transform: uppercase; font-weight: 900; }
+        .theme-finance .header-main { color: var(--f-emerald); font-size: 2rem; text-transform: uppercase; font-weight: 900; }
+
+        .main-container { padding: 140px 4% 50px; }
+        .netflix-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; margin-bottom: 60px; }
+
+        @media (max-width: 900px) {
+            .netflix-grid { grid-template-columns: repeat(2, 1fr); }
+            nav { padding: 0 2%; }
+            .badge-recup { display: none; }
+        }
+
+        .card {
+            position: relative; 
+            aspect-ratio: 16/9;
+            background: var(--glass);
+            backdrop-filter: blur(8px);
+            border-radius: 12px; 
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            text-decoration: none; 
+            display: block;
+            cursor: pointer;
+        }
+
+        .theme-monde + .netflix-grid .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--m-blue);
+            box-shadow: 0 15px 30px -5px rgba(0, 210, 255, 0.6);
+        }
+
+        .theme-finance + .netflix-grid .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--f-emerald);
+            box-shadow: 0 15px 30px -5px rgba(0, 255, 149, 0.6);
+        }
+
+        .card-img { 
+            width: 100%; height: 100%; background-size: cover; background-position: center; 
+            filter: brightness(0.78); transition: 0.4s; 
+        }
+        
+        .card:hover .card-img { filter: brightness(1.05); }
+
+        .card-details { 
+            position: absolute; bottom: 0; width: 100%; padding: 18px; 
+            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent); z-index: 3; 
+        }
+
+        .card-title { font-weight: 700; font-size: 0.95rem; color: white; text-transform: uppercase; line-height: 1.2; }
+
+        /* ÉCRAN DE VERROUILLAGE SÉCURISÉ */
+        #pin-screen { 
+            position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 9999; 
+            display: none; align-items: center; justify-content: center; backdrop-filter: blur(15px); 
+        }
+        .pin-container { text-align: center; background: #0f0f12; padding: 40px; border-radius: 15px; border: 1px solid var(--m-blue); width: 400px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
+        .pin-inputs input { 
+            width: 60px; height: 80px; background: #1a1a20; border: 1px solid #444; 
+            border-radius: 8px; color: white; font-size: 2.5rem; text-align: center; 
+            caret-color: transparent; font-family: monospace;
+        }
+        .pin-inputs input:focus { border-color: var(--m-blue); outline: none; box-shadow: 0 0 10px rgba(0, 210, 255, 0.5); }
+
+    </style>
+</head>
+<body>
+
+    <!-- ÉCRAN PIN MASQUÉ -->
+    <div id="pin-screen">
+        <div class="pin-container">
+            <h2 style="color:var(--m-blue); letter-spacing:3px; margin-bottom:10px;">ACCÈS RESTREINT</h2>
+            <p style="color:#aaa; font-size:0.85rem; margin-bottom:25px;">Saisissez le code d'accès à 4 chiffres</p>
+            <div class="pin-inputs" style="display:flex; gap:10px; justify-content:center; margin-bottom:25px;">
+                <input type="password" maxlength="1" class="pin-digit" inputmode="numeric" autocomplete="off">
+                <input type="password" maxlength="1" class="pin-digit" inputmode="numeric" autocomplete="off">
+                <input type="password" maxlength="1" class="pin-digit" inputmode="numeric" autocomplete="off">
+                <input type="password" maxlength="1" class="pin-digit" inputmode="numeric" autocomplete="off">
+            </div>
+            <button style="background:none; border:none; color:#888; cursor:pointer; font-weight:bold;" onclick="closePin()">ANNULER</button>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#" class="logo">
+            <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+            <span><span class="blue">MONDE</span> <span class="white">&</span> <span class="green">FINANCE</span><span class="white">+</span></span>
+        </a>
+        <div class="digital-clock-container">
+            <span class="clock-status-dot"></span>
+            <div id="clock" class="digital-clock">00:00:00</div>
+        </div>
+        <div class="badge-recup">Récupération Jour 7</div>
+    </nav>
+
+    <div class="main-container">
+        
+        <div class="section-header theme-monde">
+            <span class="header-sub">Outils de travail</span>
+            <span class="header-main">Accès Rapide</span>
+        </div>
+        <div class="netflix-grid">
+            <div class="card" onclick="openPin('1959', 'https://mozaikportail.ca/')">
+                <div class="card-img" style="background-image: url('mozaikportail.png');"></div>
+                <div class="card-details"><div class="card-title">Mozaïk Portail 🔒</div></div>
+            </div>
+            <a href="https://biblioplus.netlify.app/" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('biblio_cover.jpg');"></div>
+                <div class="card-details"><div class="card-title">Biblio+</div></div>
+            </a>
+            <a href="https://www.google.com" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('google.png');"></div>
+                <div class="card-details"><div class="card-title">Google</div></div>
+            </a>
+            <a href="https://ici.radio-canada.ca/info/rad" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('rad.png');"></div>
+                <div class="card-details"><div class="card-title">RAD</div></div>
+            </a>
+        </div>
+
+        <!-- DOSSIER 1 -->
+        <div class="section-header theme-monde">
+            <span class="header-sub">Dossier 1</span>
+            <span class="header-main">Population</span>
+        </div>
+        <div class="netflix-grid">
+            <div class="card" onclick="openPin('1959', 'MOC_Population_Interactif.html')">
+                <div class="card-img" style="background-image: url('clavier.webp');"></div>
+                <div class="card-details"><div class="card-title">Notes de cours numériques 🔒</div></div>
+            </div>
+            <a href="2026_moc_population_notes_population-notes-de-cours.pdf" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('notesdecours.jpg');"></div>
+                <div class="card-details"><div class="card-title">Notes de cours</div></div>
+            </a>
+            <a href="https://lambent-cendol-ae13db.netlify.app/" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('collectededonnees.jpg');"></div>
+                <div class="card-details"><div class="card-title">Collecte de données</div></div>
+            </a>
+            <a href="portrait_demographique familial population.pdf" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('mlarge-arbre-genealogique-famille-genealogie-origines.jpg');"></div>
+                <div class="card-details"><div class="card-title">Portrait de famille</div></div>
+            </a>
+        </div>
+
+        <!-- DOSSIER 2 -->
+        <div class="section-header theme-monde">
+            <span class="header-sub">Dossier 2</span>
+            <span class="header-main">Richesse</span>
+        </div>
+        <div class="netflix-grid">
+            <div class="card" onclick="openPin('1959', 'MOC_Richesse_Interactif.html')">
+                <div class="card-img" style="background-image: url('clavier.webp');"></div>
+                <div class="card-details"><div class="card-title">Notes de cours numériques 🔒</div></div>
+            </div>
+            <a href="2026_moc_richesse_notes_richesse-notes-de-cours-1.pdf" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('notesdecours.jpg');"></div>
+                <div class="card-details"><div class="card-title">Notes de cours</div></div>
+            </a>
+            <a href="loterie_naissance richesse.pdf" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('loterie naissance.jpg');"></div>
+                <div class="card-details"><div class="card-title">La loterie de la naissance</div></div>
+            </a>
+        </div>
+
+        <!-- DOSSIER 3 -->
+        <div class="section-header theme-monde">
+            <span class="header-sub">Dossier 3</span>
+            <span class="header-main">Tensions et conflits</span>
+        </div>
+        <div class="netflix-grid">
+            <div class="card" onclick="openPin('1959', 'MOC_Tensions_Interactif.html')">
+                <div class="card-img" style="background-image: url('clavier.webp');"></div>
+                <div class="card-details"><div class="card-title">Notes de cours numériques 🔒</div></div>
+            </div>
+            <a href="2026_moc_tensions_notes_tensions-et-conflits-notes-de-cours.pdf" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('notesdecours.jpg');"></div>
+                <div class="card-details"><div class="card-title">Notes de cours</div></div>
+            </a>
+            <a href="lettres_conflits.pdf" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('correspondance.webp');"></div>
+                <div class="card-details"><div class="card-title">La correspondance d'un conflit</div></div>
+            </a>
+            <a href="https://ucdp.uu.se/" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('conflits.jpg');"></div>
+                <div class="card-details"><div class="card-title">Carte mondiale des conflits (1979+)</div></div>
+            </a>
+            <a href="https://www.visionofhumanity.org/maps/#/" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('peace.jpg');"></div>
+                <div class="card-details"><div class="card-title">Indice de paix global (GPI)</div></div>
+            </a>
+            <a href="https://ici.radio-canada.ca/info/videos/1-8595504/10-ans-apres-printemps-erable?liste=28-34803" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('erable.jpg');"></div>
+                <div class="card-details"><div class="card-title">10 ans après le printemps érable</div></div>
+            </a>
+        </div>
+
+        <!-- DOSSIER ÉD. FINANCIÈRE 1 -->
+        <div class="section-header theme-finance">
+            <span class="header-sub">Éducation Financière</span>
+            <span class="header-main">Financer ses études</span>
+        </div>
+        <div class="netflix-grid">
+            <div class="card" onclick="openPin('1959', 'EDFIN_Etudes_Interactif.html')">
+                <div class="card-img" style="background-image: url('clavier.webp');"></div>
+                <div class="card-details"><div class="card-title">Notes de cours numériques 🔒</div></div>
+            </div>
+            <a href="études.pdf" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('notesdecours.jpg');"></div>
+                <div class="card-details"><div class="card-title">Notes de cours</div></div>
+            </a>
+            <a href="https://ici.radio-canada.ca/recit-numerique/15239/sondage-intelligence-artificielle-ia-universite-cegep-etudiants" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('ia.jpg');"></div>
+                <div class="card-details"><div class="card-title">L’IA en éducation : “Le feu est pris”</div></div>
+            </a>
+            <a href="plan_financement études.pdf" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('financer_etudes_1.jpeg');"></div>
+                <div class="card-details"><div class="card-title">Ton plan de financement de tes études</div></div>
+            </a>
+        </div>
+
+        <!-- DOSSIER ÉD. FINANCIÈRE 2 -->
+        <div class="section-header theme-finance">
+            <span class="header-sub">Éducation Financière</span>
+            <span class="header-main">Intégrer le marché du travail</span>
+        </div>
+        <div class="netflix-grid">
+            <div class="card" onclick="openPin('1959', 'EDFIN_Travail_Interactif.html')">
+                <div class="card-img" style="background-image: url('clavier.webp');"></div>
+                <div class="card-details"><div class="card-title">Notes de cours numériques 🔒</div></div>
+            </div>
+            <a href="travail notes de cours.pdf" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('notesdecours.jpg');"></div>
+                <div class="card-details"><div class="card-title">Notes de cours</div></div>
+            </a>
+            <a href="ton talon de paie travaildocx.pdf" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('nouveau_bulletin_de_paie.png');"></div>
+                <div class="card-details"><div class="card-title">Le talon de paie</div></div>
+            </a>
+        </div>
+
+        <!-- DOSSIER ÉD. FINANCIÈRE 3 -->
+        <div class="section-header theme-finance">
+            <span class="header-sub">Éducation Financière</span>
+            <span class="header-main">Consommer des biens et des services</span>
+        </div>
+        <div class="netflix-grid">
+            <div class="card" onclick="openPin('1959', 'EDFIN_Consommation_Interactif.html')">
+                <div class="card-img" style="background-image: url('clavier.webp');"></div>
+                <div class="card-details"><div class="card-title">Notes de cours numériques 🔒</div></div>
+            </div>
+            <a href="2026_edfin_consommation_notes_consommation-notes-de-cours.pdf" target="_blank" class="card">
+                <div class="card-img" style="background-image: url('notesdecours.jpg');"></div>
+                <div class="card-details"><div class="card-title">Notes de cours</div></div>
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${h}:${m}:${s}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        let currentCode = ""; 
+        let currentTarget = "";
+        const inputs = document.querySelectorAll('.pin-digit');
+
+        function openPin(code, url) {
+            currentCode = code; 
+            currentTarget = url;
+            resetInputs();
+            document.getElementById('pin-screen').style.display = 'flex';
+            setTimeout(() => { inputs[0].focus(); }, 100);
+        }
+
+        function closePin() { 
+            document.getElementById('pin-screen').style.display = 'none'; 
+            resetInputs(); 
+        }
+
+        function resetInputs() { 
+            inputs.forEach(i => i.value = ""); 
+        }
+
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < 3) {
+                    inputs[index + 1].focus();
+                }
+                const fullPin = Array.from(inputs).map(i => i.value).join('');
+                if (fullPin.length === 4) {
+                    if (fullPin === currentCode) { 
+                        window.open(currentTarget, '_blank'); 
+                        closePin(); 
+                    } else { 
+                        resetInputs(); 
+                        inputs[0].focus(); 
+                    }
+                }
+            });
+
+            input.addEventListener('keydown', (e) => { 
+                if (e.key === "Backspace" && !e.target.value && index > 0) {
+                    inputs[index - 1].focus(); 
+                }
+                if (e.key === "Escape") {
+                    closePin();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ÉDFIN – Consommation – Notes interactives</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 16px; line-height: 1.6; color: #111; background: #d0d0d0; }
+  .topbar { position: fixed; top: 0; left: 0; right: 0; background: #1a1a2e; color: #fff; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; z-index: 200; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+  .topbar-title { font-size: 15px; font-weight: 700; }
+  .counter { font-size: 13px; color: #aac4ff; margin-left: 12px; font-weight: 400; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn { background: #4a90d9; color: #fff; border: none; padding: 7px 16px; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: 600; transition: background .15s; }
+  .btn:hover { background: #2f72b8; }
+  .btn.danger { background: #b03030; }
+  .btn.danger:hover { background: #8c2020; }
+  .page { max-width: 860px; margin: 72px auto 50px; background: #fff; padding: 50px 64px 60px; box-shadow: 0 4px 24px rgba(0,0,0,.18); }
+  h1.chapter { font-size: 21px; font-weight: 900; text-transform: uppercase; letter-spacing: .4px; margin: 44px 0 6px; border-bottom: 2px solid #111; padding-bottom: 4px; }
+  h1.chapter:first-of-type { margin-top: 0; }
+  h2.section { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .3px; margin: 26px 0 7px; }
+  h3.subsection { font-size: 15px; font-weight: 700; margin: 14px 0 6px; }
+  p { text-align: justify; margin-bottom: 9px; }
+  ul.clist { margin: 4px 0 10px 28px; }
+  ul.clist li { margin-bottom: 2px; }
+  hr.div { border: none; border-top: 2px solid #ccc; margin: 44px 0; }
+  table.nt { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  table.nt td { border: 1px solid #555; padding: 6px 12px; vertical-align: middle; font-size: 15px; }
+  table.nt th { border: 1px solid #555; padding: 6px 12px; vertical-align: middle; font-size: 15px; background: #555; color: #fff; font-weight: 700; text-align: left; }
+  tr.gr td { background: #b5b5b5; color: #b5b5b5; cursor: pointer; user-select: none; transition: background .18s, color .18s; }
+  tr.gr:hover td { background: #a0a0a0; color: #a0a0a0; }
+  tr.gr.on td { background: #eeeeee; color: #111; cursor: pointer; }
+  tr.gr.on:hover td { background: #e2e2e2; }
+  td.vide { background: #888 !important; color: #888 !important; cursor: default !important; }
+  tr.gr.on td.vide { background: #888 !important; color: #888 !important; }
+  .bbox { background: #111; color: #fff; border-radius: 8px; padding: 20px 32px; margin: 16px 0 18px; text-align: center; }
+  .bbox-title { font-style: italic; font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+  .bbox-body { font-style: italic; font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+  .bbox-foot { font-style: italic; font-weight: 600; font-size: 14px; }
+  .bbox-foot::before { content: '↪ '; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><span class="topbar-title">📚 ÉDFIN — Consommation — Notes interactives</span><span class="counter" id="ctr"></span></div>
+  <div class="btn-group">
+    <button class="btn" onclick="revealAll()">Tout révéler</button>
+    <button class="btn danger" onclick="hideAll()">Tout masquer</button>
+  </div>
+</div>
+<div class="page">
+
+<h1 class="chapter">Chapitre 1 : Consommer des biens et des services</h1>
+<h3 class="subsection">La consommation, un acte quotidien</h3>
+<p>Chaque jour, nous consommons des biens et des services pour répondre à nos besoins et à nos désirs. La consommation est l'acte d'utiliser ou de dépenser des ressources pour obtenir quelque chose. Elle est au cœur de la vie économique et influence fortement nos finances personnelles.</p>
+
+<h2 class="section">Biens et services — La distinction de base</h2>
+<p>La consommation peut porter sur deux types de produits :</p>
+<table class="nt">
+  <tr class="gr"><td>• Un <strong>bien</strong> est un objet tangible qu'on peut toucher, stocker ou posséder (ex. : un téléphone, une voiture, de la nourriture)</td></tr>
+  <tr class="gr"><td>• Un <strong>service</strong> est une prestation intangible offerte par une personne ou une entreprise (ex. : une coupe de cheveux, un billet de cinéma, un abonnement internet)</td></tr>
+</table>
+
+<h2 class="section">Les biens durables et les biens non durables</h2>
+<p>Les biens se distinguent aussi selon leur durée de vie :</p>
+<table class="nt">
+  <tr class="gr"><td>• <strong>Biens durables</strong> : utilisés sur plusieurs années (réfrigérateur, ordinateur)</td></tr>
+  <tr class="gr"><td>• <strong>Biens non durables</strong> : consommés rapidement ou en une seule utilisation (nourriture, savon)</td></tr>
+</table>
+
+<h2 class="section">Consommation et bien-être</h2>
+<p>La consommation peut contribuer au bien-être lorsqu'elle répond à de vrais besoins. Toutefois, une consommation excessive ou mal planifiée peut mener à :</p>
+<table class="nt">
+  <tr class="gr"><td>• Un endettement difficile à rembourser</td></tr>
+  <tr class="gr"><td>• Un sentiment de vide malgré les achats</td></tr>
+  <tr class="gr"><td>• Un impact environnemental important</td></tr>
+</table>
+
+<h2 class="section">La consommation et le circuit économique</h2>
+<p>La consommation est un moteur de l'économie. En achetant des biens et des services, les consommateurs :</p>
+<table class="nt">
+  <tr class="gr"><td>• Génèrent des revenus pour les entreprises</td></tr>
+  <tr class="gr"><td>• Soutiennent l'emploi</td></tr>
+  <tr class="gr"><td>• Contribuent aux recettes fiscales de l'État</td></tr>
+</table>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 2 : Les besoins et leurs logiques</h1>
+<h3 class="subsection">Comprendre ce qui nous pousse à consommer</h3>
+<p>Tous les achats ne répondent pas aux mêmes motivations. Distinguer les besoins des désirs, et comprendre la hiérarchie de nos besoins, aide à prendre de meilleures décisions de consommation.</p>
+
+<h2 class="section">Besoin ou désir ?</h2>
+<p>La distinction entre besoin et désir est fondamentale :</p>
+<table class="nt">
+  <tr class="gr"><td>• Un <strong>besoin</strong> est essentiel à la survie ou au fonctionnement dans la société (nourriture, logement, vêtements de base)</td></tr>
+  <tr class="gr"><td>• Un <strong>désir</strong> est une envie d'obtenir quelque chose qui va au-delà du nécessaire (le dernier modèle de téléphone, des vêtements de marque)</td></tr>
+</table>
+
+<h2 class="section">Les besoins individuels et collectifs</h2>
+<p>Les besoins peuvent être classés selon leur portée :</p>
+<table class="nt">
+  <tr><th>Type de besoin</th><th>Définition</th><th>Exemple</th></tr>
+  <tr class="gr"><td>Besoin individuel</td><td>Propre à une personne</td><td>Se nourrir, se vêtir</td></tr>
+  <tr class="gr"><td>Besoin collectif</td><td>Partagé par un groupe</td><td>Routes, hôpitaux, écoles</td></tr>
+</table>
+
+<h2 class="section">La pyramide des besoins de Maslow</h2>
+<p>Le psychologue Abraham Maslow a proposé une hiérarchie des besoins humains, souvent représentée sous forme de pyramide. Les besoins sont classés du plus fondamental au plus élevé :</p>
+<table class="nt">
+  <tr class="gr"><td>1. Besoins physiologiques (manger, dormir, respirer)</td></tr>
+  <tr class="gr"><td>2. Besoins de sécurité (logement, emploi stable, santé)</td></tr>
+  <tr class="gr"><td>3. Besoins sociaux (appartenance, amitié, amour)</td></tr>
+  <tr class="gr"><td>4. Besoins d'estime (reconnaissance, respect, accomplissement)</td></tr>
+  <tr class="gr"><td>5. Besoins d'accomplissement personnel (réaliser son plein potentiel)</td></tr>
+</table>
+
+<h2 class="section">Les besoins concurrents et complémentaires</h2>
+<p>Certains besoins entrent en compétition pour les mêmes ressources :</p>
+<table class="nt">
+  <tr class="gr"><td>• <strong>Besoins concurrents</strong> : deux besoins qui ne peuvent pas être satisfaits simultanément avec les mêmes ressources (ex. : acheter une voiture ou partir en voyage)</td></tr>
+  <tr class="gr"><td>• <strong>Besoins complémentaires</strong> : un besoin dont la satisfaction en entraîne un autre (ex. : avoir une voiture nécessite aussi de l'assurance et de l'essence)</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Maslow n'est pas qu'une théorie scolaire</div>
+  <div class="bbox-body">Les entreprises de marketing utilisent la pyramide de Maslow pour cibler leurs publicités. Une pub pour un parfum ne vend pas un produit, elle vend de l'estime de soi. Une pub pour une alarme de maison vend de la sécurité.</div>
+  <div class="bbox-foot">Comprendre ses besoins, c'est résister à la manipulation.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 3 : Le prix et le marché</h1>
+<h3 class="subsection">Comment se forment les prix ?</h3>
+<p>Le prix d'un bien ou d'un service ne tombe pas du ciel. Il résulte d'un mécanisme économique fondamental : la rencontre entre l'offre et la demande. Comprendre ce mécanisme aide à mieux saisir les fluctuations de prix dans la vie quotidienne.</p>
+
+<h2 class="section">L'offre et la demande</h2>
+<p>L'économie de marché repose sur l'interaction entre deux forces :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'<strong>offre</strong> : la quantité d'un bien ou service que les producteurs sont prêts à vendre à un prix donné</td></tr>
+  <tr class="gr"><td>• La <strong>demande</strong> : la quantité d'un bien ou service que les consommateurs sont prêts à acheter à un prix donné</td></tr>
+</table>
+
+<h2 class="section">Le prix d'équilibre</h2>
+<p>Le prix d'équilibre est celui auquel la quantité offerte correspond à la quantité demandée. C'est à ce point que le marché fonctionne de manière optimale :</p>
+<table class="nt">
+  <tr class="gr"><td>• Si le prix est trop élevé → offre excédentaire, invendus</td></tr>
+  <tr class="gr"><td>• Si le prix est trop bas → demande excédentaire, pénurie</td></tr>
+</table>
+
+<h2 class="section">Les variations de prix</h2>
+<p>Plusieurs facteurs peuvent faire varier les prix :</p>
+<table class="nt">
+  <tr class="gr"><td>• Une hausse de la demande sans augmentation de l'offre → hausse des prix</td></tr>
+  <tr class="gr"><td>• Une baisse de l'offre (sécheresse, pénurie) → hausse des prix</td></tr>
+  <tr class="gr"><td>• Une augmentation de la production → baisse des prix</td></tr>
+</table>
+
+<h2 class="section">La concurrence entre producteurs</h2>
+<p>Lorsque plusieurs producteurs offrent le même bien ou service, ils se font concurrence. Cette concurrence tend à :</p>
+<table class="nt">
+  <tr class="gr"><td>• Faire baisser les prix</td></tr>
+  <tr class="gr"><td>• Améliorer la qualité des produits</td></tr>
+  <tr class="gr"><td>• Favoriser l'innovation</td></tr>
+</table>
+
+<h2 class="section">Le monopole et ses effets</h2>
+<p>Lorsqu'un seul vendeur domine le marché, il s'agit d'un monopole. Les effets peuvent être :</p>
+<table class="nt">
+  <tr class="gr"><td>• Des prix plus élevés pour les consommateurs</td></tr>
+  <tr class="gr"><td>• Moins de choix et moins d'innovation</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Pourquoi les fraises coûtent moins cher en été ?</div>
+  <div class="bbox-body">En été, les fraises locales envahissent le marché. L'offre monte, la demande ne change pas beaucoup. Résultat : les prix baissent. En hiver, l'offre locale disparaît. Les fraises importées coûtent plus cher à produire. Les prix montent.</div>
+  <div class="bbox-foot">L'offre et la demande s'observent même dans l'épicerie.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 4 : Les dépenses et la taxation</h1>
+<h3 class="subsection">Comprendre ce qu'on paie vraiment</h3>
+<p>Lorsqu'on fait des achats, le prix affiché n'est pas toujours le prix final. Des taxes s'ajoutent à la plupart des biens et services. Comprendre la fiscalité de la consommation permet de mieux budgéter et de comprendre le rôle de l'État.</p>
+
+<h2 class="section">Les taxes à la consommation au Québec</h2>
+<p>Au Québec, deux taxes s'appliquent sur la plupart des achats :</p>
+<table class="nt">
+  <tr class="gr"><td>• La TPS (taxe fédérale sur les produits et services) : 5 %</td></tr>
+  <tr class="gr"><td>• La TVQ (taxe de vente du Québec) : 9,975 %</td></tr>
+</table>
+<p>Le total des taxes peut donc ajouter environ 15 % au prix de vente d'un article.</p>
+
+<h2 class="section">Les exemptions de taxes</h2>
+<p>Certains biens et services ne sont pas taxés ou sont partiellement exemptés :</p>
+<table class="nt">
+  <tr class="gr"><td>• La plupart des aliments de base (épicerie)</td></tr>
+  <tr class="gr"><td>• Certains médicaments sur ordonnance</td></tr>
+  <tr class="gr"><td>• Les loyers résidentiels</td></tr>
+</table>
+
+<h2 class="section">Calculer le prix total d'un achat</h2>
+<p>Pour calculer le coût réel d'un achat avec taxes :</p>
+<table class="nt">
+  <tr class="gr"><td>• Prix affiché × 1,14975 = Prix total avec taxes (TPS + TVQ)</td></tr>
+</table>
+
+<h2 class="section">À quoi servent les revenus de taxes ?</h2>
+<p>Les revenus des taxes à la consommation contribuent au financement des services publics :</p>
+<table class="nt">
+  <tr class="gr"><td>• Le réseau de la santé</td></tr>
+  <tr class="gr"><td>• L'éducation</td></tr>
+  <tr class="gr"><td>• Les infrastructures routières</td></tr>
+  <tr class="gr"><td>• Les services sociaux et culturels</td></tr>
+</table>
+
+<h2 class="section">Faire son budget en tenant compte des taxes</h2>
+<p>Un budget réaliste doit toujours intégrer les taxes dans le coût total des achats. Ne pas en tenir compte peut mener à dépenser plus que prévu. La règle pratique est simple : si l'article est taxé, prevoir environ 15 % de plus que le prix affiché.</p>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 5 : Les droits, les responsabilités et les recours des consommateurs</h1>
+<h3 class="subsection">Consommer en connaissance de cause</h3>
+<p>En tant que consommateur, vous disposez de droits importants qui vous protègent lors de vos achats. Ces droits sont encadrés par des lois spécifiques au Québec et vous offrent des recours en cas de problème.</p>
+
+<h2 class="section">La Loi sur la protection du consommateur (LPC)</h2>
+<p>La LPC encadre les relations entre les commerçants et les consommateurs au Québec. Elle prévoit notamment :</p>
+<table class="nt">
+  <tr class="gr"><td>• Le droit à une information claire et honnête sur les produits</td></tr>
+  <tr class="gr"><td>• Le droit à un contrat écrit pour certains achats importants</td></tr>
+  <tr class="gr"><td>• Le droit de résiliation dans certaines situations</td></tr>
+  <tr class="gr"><td>• La protection contre les pratiques de commerce trompeuses</td></tr>
+</table>
+
+<h2 class="section">La garantie légale</h2>
+<p>La LPC prévoit une garantie légale sur les biens achetés. Contrairement à la garantie du fabricant, la garantie légale :</p>
+<table class="nt">
+  <tr class="gr"><td>• S'applique automatiquement, même sans document écrit</td></tr>
+  <tr class="gr"><td>• Protège contre les vices cachés</td></tr>
+  <tr class="gr"><td>• Exige que le bien soit durable et fonctionnel pendant une durée raisonnable</td></tr>
+</table>
+
+<h2 class="section">Les pratiques commerciales interdites</h2>
+<p>Certaines pratiques de vente sont interdites par la loi :</p>
+<table class="nt">
+  <tr class="gr"><td>• La publicité mensongère</td></tr>
+  <tr class="gr"><td>• Les ventes sous pression excessive</td></tr>
+  <tr class="gr"><td>• Les frais cachés non divulgués</td></tr>
+  <tr class="gr"><td>• Les promotions trompeuses</td></tr>
+</table>
+
+<h2 class="section">Les recours disponibles</h2>
+<p>Si un commerçant ne respecte pas vos droits, plusieurs recours s'offrent à vous :</p>
+<table class="nt">
+  <tr class="gr"><td>• Contacter directement le commerçant pour résoudre le litige</td></tr>
+  <tr class="gr"><td>• Déposer une plainte auprès de l'Office de la protection du consommateur (OPC)</td></tr>
+  <tr class="gr"><td>• Recourir à la Division des petites créances pour les montants peu élevés</td></tr>
+</table>
+
+<h2 class="section">Les responsabilités du consommateur</h2>
+<p>Les droits s'accompagnent de responsabilités. Un consommateur averti doit :</p>
+<table class="nt">
+  <tr class="gr"><td>• Lire les contrats avant de signer</td></tr>
+  <tr class="gr"><td>• S'informer sur les conditions de vente</td></tr>
+  <tr class="gr"><td>• Conserver ses preuves d'achat</td></tr>
+  <tr class="gr"><td>• Agir de bonne foi dans ses transactions</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Un délai pour changer d'avis</div>
+  <div class="bbox-body">Pour certains contrats signés hors établissement (porte-à-porte, par téléphone), vous avez 10 jours pour annuler sans pénalité ni justification. C'est la loi.</div>
+  <div class="bbox-foot">Connaître ses droits, c'est éviter les pièges.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 6 : Le crédit et l'endettement</h1>
+<h3 class="subsection">Emprunter intelligemment</h3>
+<p>Le crédit est un outil financier puissant. Bien utilisé, il permet d'accéder à des biens ou à des services qu'on ne pourrait pas payer immédiatement. Mal utilisé, il peut mener à une situation d'endettement difficile à gérer.</p>
+
+<h2 class="section">Qu'est-ce que le crédit ?</h2>
+<p>Le crédit consiste à obtenir de l'argent ou des biens maintenant en s'engageant à rembourser plus tard, généralement avec des intérêts. Les principales formes de crédit sont :</p>
+<table class="nt">
+  <tr class="gr"><td>• La carte de crédit</td></tr>
+  <tr class="gr"><td>• Le prêt personnel</td></tr>
+  <tr class="gr"><td>• Le prêt hypothécaire</td></tr>
+  <tr class="gr"><td>• Le crédit automobile</td></tr>
+</table>
+
+<h2 class="section">Les frais liés au crédit</h2>
+<p>Emprunter n'est jamais gratuit. Les principaux frais associés au crédit sont :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les intérêts : pourcentage du montant emprunté à payer en plus du capital</td></tr>
+  <tr class="gr"><td>• Les frais annuels : frais fixes liés à certains produits comme les cartes de crédit</td></tr>
+  <tr class="gr"><td>• Les pénalités : frais pour paiements en retard ou remboursements anticipés</td></tr>
+</table>
+
+<h2 class="section">Le taux d'intérêt (TAC)</h2>
+<p>Le taux annuel en pourcentage (TAP) est le taux réel d'un emprunt sur un an. Il permet de comparer le coût de différents produits de crédit :</p>
+<table class="nt">
+  <tr class="gr"><td>• Cartes de crédit : souvent entre 19 % et 25 %</td></tr>
+  <tr class="gr"><td>• Prêts personnels : de 6 % à 20 % selon le profil</td></tr>
+  <tr class="gr"><td>• Prêts hypothécaires : généralement entre 3 % et 7 %</td></tr>
+</table>
+
+<h2 class="section">Les signes d'un endettement problématique</h2>
+<p>Un endettement devient problématique lorsque :</p>
+<table class="nt">
+  <tr class="gr"><td>• On ne paye que le montant minimum sur les cartes de crédit</td></tr>
+  <tr class="gr"><td>• On emprunte pour rembourser d'autres dettes</td></tr>
+  <tr class="gr"><td>• Les remboursements dépassent 20 % du revenu net</td></tr>
+  <tr class="gr"><td>• On n'a plus d'épargne de précaution</td></tr>
+</table>
+
+<h2 class="section">Le paiement minimum — Un piège</h2>
+<p>Payer seulement le minimum mensuel sur une carte de crédit peut s'avérer très coûteux. Avec un taux de 20 % et un solde de 3 000 $, il peut prendre des années à rembourser et coûter plusieurs fois le montant initial en intérêts.</p>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — 3 000 $ à 20 % = combien en vrai ?</div>
+  <div class="bbox-body">Un solde de 3 000 $ sur une carte à 20 % en payant seulement le minimum peut prendre plus de 10 ans à rembourser et coûter plus de 2 000 $ en intérêts. On finit par payer presque le double.</div>
+  <div class="bbox-foot">Le minimum, c'est le maximum qu'on peut coûter.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 7 : Le dossier de crédit</h1>
+<h3 class="subsection">Une réputation financière à construire et à protéger</h3>
+<p>Le dossier de crédit est un document qui résume l'historique financier d'une personne. Il est consulté par les prêteurs, les propriétaires et même certains employeurs. En comprendre le fonctionnement permet de le protéger et d'en profiter.</p>
+
+<h2 class="section">Qu'est-ce qu'un dossier de crédit ?</h2>
+<p>Le dossier de crédit regroupe les informations sur les habitudes financières d'une personne. Il indique notamment :</p>
+<table class="nt">
+  <tr class="gr"><td>• Les prêts et les cartes de crédit détenus</td></tr>
+  <tr class="gr"><td>• L'historique des paiements (à temps ou en retard)</td></tr>
+  <tr class="gr"><td>• Les soldes impayés</td></tr>
+  <tr class="gr"><td>• Les demandes de crédit récentes</td></tr>
+</table>
+
+<h2 class="section">La cote de crédit</h2>
+<p>La cote de crédit est un score numérique calculé à partir du dossier de crédit. Au Canada, elle varie généralement entre 300 et 900 :</p>
+<table class="nt">
+  <tr class="gr"><td>• 300–559 : mauvaise cote (difficile d'obtenir du crédit)</td></tr>
+  <tr class="gr"><td>• 560–659 : cote acceptable</td></tr>
+  <tr class="gr"><td>• 660–724 : bonne cote</td></tr>
+  <tr class="gr"><td>• 725–759 : très bonne cote</td></tr>
+  <tr class="gr"><td>• 760–900 : excellente cote (meilleures conditions)</td></tr>
+</table>
+
+<h2 class="section">Ce qui influence la cote de crédit</h2>
+<p>Plusieurs facteurs entrent dans le calcul de la cote :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'historique de paiement (facteur le plus important)</td></tr>
+  <tr class="gr"><td>• Le taux d'utilisation du crédit disponible</td></tr>
+  <tr class="gr"><td>• La durée de l'historique de crédit</td></tr>
+  <tr class="gr"><td>• Le nombre de nouvelles demandes de crédit</td></tr>
+</table>
+
+<h2 class="section">Comment bâtir un bon dossier de crédit</h2>
+<p>Pour établir ou améliorer son dossier de crédit :</p>
+<table class="nt">
+  <tr class="gr"><td>• Payer ses factures à temps, chaque fois</td></tr>
+  <tr class="gr"><td>• Utiliser sa carte de crédit et rembourser le solde complet chaque mois</td></tr>
+  <tr class="gr"><td>• Éviter de dépasser 30 % de la limite de crédit disponible</td></tr>
+  <tr class="gr"><td>• Éviter de faire plusieurs demandes de crédit en peu de temps</td></tr>
+</table>
+
+<h2 class="section">Consulter son dossier de crédit</h2>
+<p>Il est conseillé de consulter son dossier de crédit régulièrement pour :</p>
+<table class="nt">
+  <tr class="gr"><td>• Vérifier l'exactitude des informations</td></tr>
+  <tr class="gr"><td>• Détecter rapidement des erreurs ou une fraude</td></tr>
+  <tr class="gr"><td>• Suivre l'évolution de sa cote</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Un propriétaire peut voir ton dossier de crédit</div>
+  <div class="bbox-body">Avant de te louer un appartement, un propriétaire peut vérifier ton dossier de crédit. Une mauvaise cote peut t'empêcher de louer, même si tu as les revenus pour payer.</div>
+  <div class="bbox-foot">Le dossier de crédit dépasse largement le domaine bancaire.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 8 : La publicité et l'influence sur la consommation</h1>
+<h3 class="subsection">Reconnaître les techniques pour mieux résister</h3>
+<p>La publicité est omniprésente dans nos vies. Elle cherche à influencer nos comportements d'achat en jouant sur nos émotions, nos désirs et nos besoins. Comprendre ses mécanismes permet de faire des choix plus réfléchis.</p>
+
+<h2 class="section">Les objectifs de la publicité</h2>
+<p>La publicité poursuit plusieurs objectifs :</p>
+<table class="nt">
+  <tr class="gr"><td>• Faire connaître un produit ou une marque</td></tr>
+  <tr class="gr"><td>• Créer un désir pour un produit</td></tr>
+  <tr class="gr"><td>• Fidéliser les clients existants</td></tr>
+  <tr class="gr"><td>• Inciter à l'achat impulsif</td></tr>
+</table>
+
+<h2 class="section">Les techniques publicitaires courantes</h2>
+<p>Les publicitaires utilisent de nombreuses techniques pour influencer le consommateur :</p>
+<table class="nt">
+  <tr class="gr"><td>• L'appel aux émotions (bonheur, peur, appartenance)</td></tr>
+  <tr class="gr"><td>• L'utilisation de célébrités (effet de prestige)</td></tr>
+  <tr class="gr"><td>• La rareté artificielle (« offre limitée », « dernières unités »)</td></tr>
+  <tr class="gr"><td>• La preuve sociale (« des milliers de clients satisfaits »)</td></tr>
+</table>
+
+<h2 class="section">La publicité ciblée et les données personnelles</h2>
+<p>Avec le numérique, la publicité est de plus en plus ciblée. Les entreprises utilisent nos données pour :</p>
+<table class="nt">
+  <tr class="gr"><td>• Adapter les annonces à nos préférences et comportements</td></tr>
+  <tr class="gr"><td>• Nous montrer des produits liés à nos recherches récentes</td></tr>
+  <tr class="gr"><td>• Créer un sentiment de personnalisation</td></tr>
+</table>
+
+<h2 class="section">L'influence des pairs et des réseaux sociaux</h2>
+<p>Les achats sont souvent influencés par l'entourage et les médias sociaux. Les influenceurs peuvent :</p>
+<table class="nt">
+  <tr class="gr"><td>• Créer des tendances de consommation</td></tr>
+  <tr class="gr"><td>• Normaliser certains modes de vie et niveaux de dépense</td></tr>
+  <tr class="gr"><td>• Générer un sentiment de manque ou d'exclusion</td></tr>
+</table>
+
+<h2 class="section">Développer un regard critique</h2>
+<p>Face à la publicité, il est possible de développer des réflexes critiques :</p>
+<table class="nt">
+  <tr class="gr"><td>• Se demander : est-ce un besoin ou un désir ?</td></tr>
+  <tr class="gr"><td>• Identifier la technique utilisée par la publicité</td></tr>
+  <tr class="gr"><td>• Attendre avant d'acheter pour éviter les achats impulsifs</td></tr>
+</table>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — Tu n'es pas le client, tu es le produit</div>
+  <div class="bbox-body">Sur plusieurs plateformes numériques, l'accès est gratuit. En échange, tu fournis tes données, tes habitudes, ta localisation. Ces informations sont revendues à des annonceurs qui personnalisent leurs publicités pour toi.</div>
+  <div class="bbox-foot">Rien n'est gratuit. Il y a toujours un échange.</div>
+</div>
+
+<hr class="div">
+
+<h1 class="chapter">Chapitre 9 : L'épargne et les placements</h1>
+<h3 class="subsection">Faire travailler son argent pour soi</h3>
+<p>Épargner consiste à mettre de côté une partie de ses revenus plutôt que de tout dépenser immédiatement. Les placements permettent ensuite de faire fructifier cette épargne. Ces habitudes financières sont fondamentales pour assurer son avenir.</p>
+
+<h2 class="section">Pourquoi épargner ?</h2>
+<p>L'épargne remplit plusieurs fonctions importantes :</p>
+<table class="nt">
+  <tr class="gr"><td>• Se constituer un fonds d'urgence (imprévus, perte d'emploi)</td></tr>
+  <tr class="gr"><td>• Financer des projets futurs (voyage, voiture, études)</td></tr>
+  <tr class="gr"><td>• Préparer la retraite</td></tr>
+  <tr class="gr"><td>• Réduire la dépendance au crédit</td></tr>
+</table>
+
+<h2 class="section">Le fonds d'urgence</h2>
+<p>Un fonds d'urgence est une réserve d'argent facilement accessible destinée aux imprévus. La règle générale recommande d'avoir l'équivalent de :</p>
+<table class="nt">
+  <tr class="gr"><td>• 3 à 6 mois de dépenses courantes dans un compte d'épargne accessible</td></tr>
+</table>
+
+<h2 class="section">Les outils d'épargne et de placement au Canada</h2>
+<p>Plusieurs outils permettent d'épargner avec des avantages fiscaux :</p>
+<table class="nt">
+  <tr class="gr"><td>• Le REER (Régime enregistré d'épargne-retraite) : déduction fiscale à la cotisation, impôt au retrait</td></tr>
+  <tr class="gr"><td>• Le CELI (Compte d'épargne libre d'impôt) : aucun impôt sur la croissance ni au retrait</td></tr>
+  <tr class="gr"><td>• Le REEE (Régime enregistré d'épargne-études) : subventions gouvernementales pour les études</td></tr>
+</table>
+
+<h2 class="section">Les types de placements</h2>
+<p>L'argent épargné peut être investi de différentes façons selon le profil de risque :</p>
+<table class="nt">
+  <tr class="gr"><td>• Compte d'épargne à intérêt élevé : sécuritaire, faible rendement</td></tr>
+  <tr class="gr"><td>• Certificats de placement garanti (CPG) : sécuritaires, rendement fixe</td></tr>
+  <tr class="gr"><td>• Fonds communs de placement : diversifiés, risque modéré</td></tr>
+  <tr class="gr"><td>• Actions en bourse : plus risqué, potentiel de rendement élevé</td></tr>
+</table>
+
+<h2 class="section">Le principe des intérêts composés</h2>
+<p>Les intérêts composés font croître l'épargne exponentiellement, car les intérêts gagnés s'ajoutent au capital et génèrent à leur tour des intérêts. Plus on commence tôt, plus les effets sont importants.</p>
+
+<h2 class="section">Commencer tôt — L'avantage du temps</h2>
+<p>Le temps est le principal atout de l'épargnant. Grâce aux intérêts composés :</p>
+<table class="nt">
+  <tr class="gr"><td>• Épargner 50 $ par mois à 20 ans vaut beaucoup plus qu'épargner 100 $ par mois à 40 ans</td></tr>
+</table>
+<p>Les mathématiques favorisent toujours celui qui commence tôt.</p>
+
+<div class="bbox">
+  <div class="bbox-title">LE SAVIEZ-VOUS ? — 50 $ par mois depuis l'âge de 20 ans</div>
+  <div class="bbox-body">50 $ par mois investi à 7 % de rendement annuel moyen à partir de 20 ans représente environ 263 000 $ à 65 ans. La même somme débutée à 40 ans ne donne qu'environ 52 000 $.<br><em>La différence ? Le temps.</em></div>
+  <div class="bbox-foot">Commencer maintenant vaut toujours mieux que commencer plus tard.</div>
+</div>
+
+</div>
+<script>
+  const rows = () => document.querySelectorAll('tr.gr');
+  document.querySelectorAll('tr.gr').forEach(row => {
+    row.addEventListener('click', () => { row.classList.toggle('on'); updateCounter(); });
+  });
+  function revealAll() { rows().forEach(r => r.classList.add('on')); updateCounter(); }
+  function hideAll() { rows().forEach(r => r.classList.remove('on')); updateCounter(); }
+  function updateCounter() {
+    const total = rows().length;
+    const shown = document.querySelectorAll('tr.gr.on').length;
+    document.getElementById('ctr').textContent = `(${shown} / ${total} révélées)`;
+  }
+  updateCounter();
+</script>
+</body>
+</html>
